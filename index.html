@@ -4,264 +4,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CEF Matrix — 11/12/2026</title>
+<title>CEF Matrix — 11/25/2026</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f5;color:#1a1a2e;font-size:13px}
-#app{max-width:1140px;margin:0 auto;padding:12px}
-h1{font-size:17px;font-weight:700;color:#1a1a2e;letter-spacing:-.3px}
-.subtitle{font-size:11px;color:#666;margin-top:2px}
-.header-row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.net-tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:#fde8e8;color:#c0392b}
-.net-tag.pos{background:#e8f5e9;color:#27ae60}
-.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
-.ctrl-group{display:flex;gap:4px;align-items:center}
-.ctrl-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
-button{font-size:11px;padding:4px 10px;border-radius:5px;border:1px solid #ccc;background:#fff;cursor:pointer;color:#333;transition:all .15s}
-button:hover{border-color:#666;background:#f5f5f5}
-button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
-button.tm-btn{padding:4px 8px}
-#searchBox{font-size:11px;padding:4px 8px;border:1px solid #ccc;border-radius:5px;width:90px;outline:none}
-#searchBox:focus{border-color:#888}
-.qcounts{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.qc{font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px;cursor:pointer;opacity:.85;transition:opacity .15s}
-.qc:hover,.qc.sel{opacity:1;box-shadow:0 0 0 2px rgba(0,0,0,.18)}
-.qc.green{background:#e1f5ee;color:#1D9E75}
-.qc.blue{background:#eef2ff;color:#378ADD}
-.qc.orange{background:#fdeee8;color:#D85A30}
-.qc.gray{background:#efefef;color:#888780}
-#alerts{margin-bottom:8px}
-.al{border-radius:6px;padding:7px 11px;margin-bottom:5px;font-size:11.5px;line-height:1.5}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f1117;color:#e2e8f0;min-height:100vh;padding:12px}
+h1{font-size:1.1rem;font-weight:700;color:#f8fafc;letter-spacing:.04em}
+.header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.session-info{font-size:.78rem;color:#94a3b8}
+.net-pos{color:#4ade80;font-weight:700}
+.net-neg{color:#f87171;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.btn{padding:4px 10px;border-radius:5px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:.74rem;cursor:pointer;transition:all .15s}
+.btn:hover,.btn.active{background:#334155;color:#f8fafc;border-color:#64748b}
+.btn.z-active{background:#3b82f6;border-color:#2563eb;color:#fff}
+.btn.q-green.active{background:#1D9E75;border-color:#15785a;color:#fff}
+.btn.q-blue.active{background:#378ADD;border-color:#2563eb;color:#fff}
+.btn.q-orange.active{background:#D85A30;border-color:#b04520;color:#fff}
+.btn.q-gray.active{background:#666;border-color:#888;color:#fff}
+.search-box{padding:4px 8px;border-radius:5px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:.74rem;width:110px}
+.search-box:focus{outline:none;border-color:#3b82f6}
+#chart-wrap{position:relative;width:100%;max-width:900px;margin:0 auto 10px}
+#main-svg{width:100%;height:520px;display:block;background:#151b27;border-radius:8px;border:1px solid #1e293b}
+#tooltip{position:fixed;background:#0f1117ee;border:1px solid #334155;border-radius:7px;padding:9px 12px;font-size:.72rem;pointer-events:none;display:none;z-index:999;max-width:260px;line-height:1.55}
+.tt-ticker{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.tt-held{color:#fbbf24;font-size:.7rem}
+.tt-row{display:flex;justify-content:space-between;gap:12px}
+.tt-label{color:#94a3b8}
+.tt-val{font-weight:600}
+.tt-flag{margin-top:5px;padding:3px 6px;border-radius:4px;font-size:.68rem;font-weight:600}
+.flag-ro{background:#7c3aed22;color:#a78bfa;border:1px solid #7c3aed55}
+.flag-dq{background:#b4530022;color:#fb923c;border:1px solid #b4530055}
+.flag-warn{background:#78350022;color:#fbbf24;border:1px solid #78350055}
+.flag-eq{background:#065f4622;color:#34d399;border:1px solid #065f4655}
+#detail-panel{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#0f1117;border:1px solid #334155;border-radius:10px;padding:18px;z-index:1000;width:320px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px #000a}
+#detail-panel h2{font-size:1rem;margin-bottom:10px;border-bottom:1px solid #1e293b;padding-bottom:6px}
+#detail-panel .close-btn{position:absolute;top:10px;right:12px;cursor:pointer;color:#94a3b8;font-size:1rem}
+#detail-panel .close-btn:hover{color:#f8fafc}
+.dp-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #1e293b22;font-size:.75rem}
+.dp-label{color:#94a3b8}
+.dp-val{font-weight:600}
+.dp-flag{margin-top:8px;padding:4px 8px;border-radius:5px;font-size:.72rem}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:999}
+.quadrant-counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qc{padding:3px 10px;border-radius:4px;font-size:.73rem;font-weight:600}
+.qc-green{background:#1D9E7533;color:#34d399}
+.qc-blue{background:#378ADD33;color:#60a5fa}
+.qc-orange{background:#D85A3033;color:#fb923c}
+.qc-gray{background:#88878033;color:#94a3b8}
+.alerts{margin-bottom:10px;display:flex;flex-direction:column;gap:5px;max-width:900px;margin-left:auto;margin-right:auto}
+.al{padding:7px 11px;border-radius:6px;font-size:.73rem;line-height:1.5}
 .al strong{font-weight:700}
-.al.g{background:#E1F5EE;border-left:3px solid #1D9E75}
-.al.r{background:#FAECE7;border-left:3px solid #D85A30}
-.al.a{background:#FFF8EC;border-left:3px solid #e6a817}
-.al.p{background:#EEF2FF;border-left:3px solid #378ADD}
-.al.c{background:#EFF6E8;border-left:3px solid #5d8a3c}
-.al.dq{background:#FFF3E0;border-left:3px solid #e07c1a}
-#chartWrap{position:relative;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.08);margin-bottom:10px}
-#chart{width:100%;display:block}
-#tooltip{position:fixed;background:rgba(15,15,30,.93);color:#fff;border-radius:7px;padding:9px 12px;font-size:11px;line-height:1.6;pointer-events:none;z-index:1000;max-width:260px;display:none;box-shadow:0 3px 12px rgba(0,0,0,.3)}
-#tooltip .tt-ticker{font-size:14px;font-weight:700;margin-bottom:4px}
-#tooltip .tt-flag{font-size:10px;font-weight:600;padding:1px 6px;border-radius:3px;display:inline-block;margin-bottom:4px}
-#tooltip .tt-flag.ro{background:#e07c1a;color:#fff}
-#tooltip .tt-flag.dq{background:#d84f30;color:#fff}
-#tooltip .tt-flag.eq{background:#5d8a3c;color:#fff}
-#tooltip .tt-flag.warn{background:#c0392b;color:#fff}
-#detail{display:none;background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:14px;margin-bottom:10px}
-#detail .dt-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-#detail h3{font-size:15px;font-weight:700}
-#detail .dt-close{cursor:pointer;font-size:18px;color:#999;line-height:1;padding:2px 6px;border-radius:3px}
-#detail .dt-close:hover{background:#eee}
-#detail .dt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.dt-item{background:#f8f8f8;border-radius:5px;padding:6px 9px}
-.dt-item .k{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.3px}
-.dt-item .v{font-size:13px;font-weight:600;color:#1a1a2e}
-.dt-item .v.pos{color:#1D9E75}
-.dt-item .v.neg{color:#D85A30}
-.dt-flag{margin-top:8px;padding:6px 10px;border-radius:5px;font-size:11px;font-weight:600;grid-column:1/-1}
-.dt-flag.ro{background:#fff3e0;color:#e07c1a;border:1px solid #f0c070}
-.dt-flag.dq{background:#fde8e8;color:#c0392b;border:1px solid #f4a0a0}
-.dt-flag.eq{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}
-.dt-flag.warn{background:#fde8e8;color:#c0392b;border:1px solid #f4a0a0}
-#tmBar{background:#fff;border-radius:8px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:10px}
-#tmBar .tm-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;margin-bottom:6px;display:block}
-#tmBtnRow{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.tm-date-btn{font-size:10px;padding:3px 8px;border-radius:4px;border:1px solid #ddd;background:#f8f8f8;cursor:pointer;color:#555;transition:all .15s;white-space:nowrap}
-.tm-date-btn:hover{border-color:#888;background:#eee;color:#1a1a2e}
-.tm-date-btn.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
-.tm-date-btn.current{background:#1D9E75;color:#fff;border-color:#1D9E75}
-#compareToggle.active{background:#378ADD;color:#fff;border-color:#378ADD}
-#sessionInfo{font-size:11px;color:#888;text-align:right;margin-bottom:4px}
-#sessionInfo span{font-weight:600;color:#1a1a2e}
-#highlights{background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,.08);margin-bottom:10px}
-#highlights h2{font-size:13px;font-weight:700;margin-bottom:8px;color:#1a1a2e;text-transform:uppercase;letter-spacing:.4px}
-#highlights p{font-size:11.5px;line-height:1.6;margin-bottom:5px;color:#333}
-#highlights p:last-child{margin-bottom:0}
-#highlights .hl-label{font-weight:700;color:#1a1a2e}
-#disclaimer{font-size:10px;color:#999;line-height:1.5;padding:8px 12px;background:#fff;border-radius:6px;border:1px solid #eee}
-/* MANDATORY Section 29 pointer-event contract */
-.dot text,.dot line,.dot circle{pointer-events:none}
-.dot .hit-target{pointer-events:all;fill:#000;fill-opacity:.001;stroke:none;cursor:pointer}
-.dot.dimmed .hit-target{pointer-events:none}
+.al.g{background:#E1F5EE;color:#065f46}
+.al.r{background:#FAECE7;color:#7f1d1d}
+.al.a{background:#FFF8EC;color:#78350f}
+.al.p{background:#EEF2FF;color:#1e3a5f}
+.al.c{background:#EFF6E8;color:#14532d}
+.al.dq{background:#FFF3E0;color:#7c2d12}
+.tm-wrap{max-width:900px;margin:0 auto 10px;background:#151b27;border-radius:8px;border:1px solid #1e293b;padding:10px}
+.tm-label{font-size:.72rem;color:#94a3b8;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tm-sessions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tm-btn{padding:3px 8px;border-radius:4px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:.68rem;cursor:pointer;transition:all .15s}
+.tm-btn:hover{background:#334155;color:#e2e8f0}
+.tm-btn.tm-current{background:#3b82f6;border-color:#2563eb;color:#fff;font-weight:700}
+.tm-btn.tm-active{background:#334155;border-color:#64748b;color:#f8fafc}
+.tm-controls{display:flex;gap:5px;margin-top:6px;align-items:center}
+.tm-info{font-size:.7rem;color:#64748b;margin-top:4px}
+.summary-row{display:flex;gap:10px;flex-wrap:wrap;max-width:900px;margin:0 auto 8px}
+.sum-card{background:#151b27;border:1px solid #1e293b;border-radius:6px;padding:6px 10px;font-size:.72rem;flex:1;min-width:140px}
+.sum-card .sum-title{color:#64748b;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sum-card .sum-val{font-weight:700;font-size:.82rem}
+.highlights{max-width:900px;margin:0 auto 10px;background:#151b27;border:1px solid #1e293b;border-radius:8px;padding:12px}
+.highlights h3{font-size:.78rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.hl-item{padding:5px 0;border-bottom:1px solid #1e293b33;font-size:.73rem;line-height:1.5}
+.hl-item:last-child{border-bottom:none}
+.disclaimer{max-width:900px;margin:0 auto;font-size:.67rem;color:#475569;text-align:center;padding:8px;border-top:1px solid #1e293b}
 </style>
 </head>
 <body>
-<div id="app">
 
-<div class="header-row">
-  <div>
-    <h1>QTI CEF Matrix</h1>
-    <div class="subtitle">DSM Dual-Sleeve Model · CEF Engine v2.1 · Generated 11/13/2026</div>
-  </div>
-  <div style="text-align:right">
-    <div id="netTag" class="net-tag">Net –$3.76</div>
-    <div id="sessionInfo" style="margin-top:4px">Session: <span id="sessionLabel">11/12/2026</span></div>
-  </div>
+<div class="alerts" id="alert-panel">
+  <div class="al r"><strong>⚠ TRIM WATCH — AIO:</strong> Z1Y +4.07 (extreme positive), Z6M +3.56, Z3M +2.67. Own-Normal Gap +7.18 pts rich (D/P –2.05% vs avg –9.23%). Fully normalized across all horizons. ST mom –5.94%.</div>
+  <div class="al r"><strong>⚠ TRIM WATCH — BST:</strong> Z1Y +1.89, own-normal +4.43 pts rich. Thesis fully working. ST mom –11.45% — price lagging NAV recovery.</div>
+  <div class="al r"><strong>⚠ INVESTIGATE — UTG:</strong> Z1Y –2.30 (extreme). Z3M –1.58, Z6M –1.70. D/P –3.47% vs avg –0.51% (own-normal –2.96 pts). ST mom –8.96%, LT –2.22%. Z collapse from +0.04 (10/30) to –2.30 (11/25) — 2.34 pts over ~4 weeks. Cause unresolved.</div>
+  <div class="al dq"><strong>DQ — ERH:</strong> ROC-Primary ~64.9%. Z1Y –1.20, D/P –10.47%. Statistically cheap; not a clean Add candidate.</div>
+  <div class="al dq"><strong>DQ — RFI:</strong> ROC-Primary ~62%. Z1Y –1.92, D/P –8.13%. Z6M –1.80 approaching extreme. Own-normal –5.10 pts. LT mom –17.07%.</div>
+  <div class="al dq"><strong>DQ — PCN:</strong> Mixed/Ambiguous. Z1Y –1.85, D/P –2.26%. Own-normal –5.61 pts. LT mom –25.06% — worst LT in universe.</div>
+  <div class="al c"><strong>EVENT QUALIFIED — PDX:</strong> Distribution increase confirmed. 10/13 ex-div effect separates from organic NAV. Year-end special unconfirmed until PIMCO formally declares. Z1Y +0.01 — essentially flat/neutral.</div>
+  <div class="al c"><strong>EVENT QUALIFIED — NBXG:</strong> Distribution increase. Z1Y +1.39 (Green). ST mom –8.23%, improving trend.</div>
+  <div class="al a"><strong>VERIFY — ASGI:</strong> Rights offering scheduled expiration. Verify sponsor/SEC status before classifying. Z1Y –1.61.</div>
+  <div class="al a"><strong>MIGRATION — BUI:</strong> Orange (discount) this session. D/P –3.07% vs avg +1.34% (own-normal –4.41 pts). Z1Y –1.46. Previously Gray (premium). First discount reading — meaningful own-normal gap developing.</div>
+  <div class="al g"><strong>GREEN — BME:</strong> Z1Y +0.08 (barely Green). D/P –4.01% vs avg –4.13% (own-normal +0.12, essentially at own-normal). ST mom +2.00% — only positive ST in universe. Clean setup.</div>
+  <div class="al p"><strong>TAPE:</strong> Net Price Change +$5.30. First positive session since mid-October. 11/25/2026 — day before Thanksgiving. 25 funds supplied; PDI and PDO absent.</div>
 </div>
 
-<div id="alerts"></div>
+<div style="max-width:900px;margin:0 auto 8px">
+  <div class="header-row">
+    <div>
+      <h1>CEF MATRIX — QTI Capital DSM</h1>
+      <div class="session-info">Session: <strong>11/25/2026</strong> &nbsp;|&nbsp; Net Price Change: <span class="net-pos">+$5.30</span> &nbsp;|&nbsp; Funds: 25 &nbsp;|&nbsp; Momentum: 11/25/2026 screenshot</div>
+    </div>
+  </div>
 
-<div class="controls">
-  <div class="ctrl-group">
-    <span class="ctrl-label">Z</span>
-    <button id="bZ1Y" class="active" onclick="setZ('z1y')">1Y</button>
-    <button id="bZ6M" onclick="setZ('z6m')">6M</button>
-    <button id="bZ3M" onclick="setZ('z3m')">3M</button>
+  <div class="controls">
+    <span style="font-size:.7rem;color:#64748b">Z:</span>
+    <button class="btn" id="bz3" onclick="setZ(0)">Z3M</button>
+    <button class="btn" id="bz6" onclick="setZ(1)">Z6M</button>
+    <button class="btn z-active" id="bz1" onclick="setZ(2)">Z1Y</button>
+    <span style="font-size:.7rem;color:#64748b;margin-left:4px">Filter:</span>
+    <button class="btn active" id="qall" onclick="setQ('all')">All</button>
+    <button class="btn q-green" id="qgreen" onclick="setQ('green')">Thesis Working</button>
+    <button class="btn q-blue" id="qblue" onclick="setQ('blue')">Premium Territory</button>
+    <button class="btn q-orange" id="qorange" onclick="setQ('orange')">Buy Zone</button>
+    <button class="btn q-gray" id="qgray" onclick="setQ('gray')">Worst Setup</button>
+    <button class="btn" id="holdBtn" onclick="toggleHold()" style="margin-left:4px">My Holdings</button>
+    <input class="search-box" id="searchBox" placeholder="Search ticker…" oninput="onSearch()">
   </div>
-  <div class="ctrl-group">
-    <span class="ctrl-label">Filter</span>
-    <button id="fAll" class="active" onclick="setQFilter('all')">All</button>
-    <button id="fGreen" onclick="setQFilter('green')">Green · Thesis Working</button>
-    <button id="fBlue" onclick="setQFilter('blue')">Blue · Premium Territory</button>
-    <button id="fOrange" onclick="setQFilter('orange')">Orange · Buy Zone</button>
-    <button id="fGray" onclick="setQFilter('gray')">Gray · Worst Setup</button>
-  </div>
-  <div class="ctrl-group">
-    <button id="bHold" onclick="toggleHold()">My Holdings</button>
-  </div>
-  <div class="ctrl-group">
-    <input id="searchBox" placeholder="Search ticker…" oninput="renderChart()">
-  </div>
+
+  <div class="quadrant-counts" id="qcounts"></div>
 </div>
 
-<div class="qcounts" id="qcounts"></div>
-
-<div id="chartWrap">
-  <svg id="chart"></svg>
+<div id="chart-wrap">
+  <svg id="main-svg" viewBox="0 0 900 520"></svg>
+  <div id="tooltip"></div>
 </div>
 
-<div id="tmBar">
-  <span class="tm-label">Time Machine</span>
-  <div id="tmBtnRow">
-    <button class="tm-btn" id="playBtn" onclick="togglePlay()">▶</button>
-    <span id="tmDateBtns"></span>
-    <button id="compareToggle" onclick="toggleCompare()">Compare</button>
-    <select id="compareSelect" onchange="compareSelectChange(this.value)" style="display:none;font-size:11px;padding:3px 6px;border:1px solid #ccc;border-radius:5px;background:#fff;color:#333"></select>
-    <span id="compareInfo" style="font-size:10px;color:#888"></span>
+<div class="tm-wrap">
+  <div class="tm-label">
+    <span>⏱ TIME MACHINE</span>
+    <span id="tm-session-label" style="color:#e2e8f0;font-weight:600"></span>
+    <span id="tm-net-label" style="color:#94a3b8"></span>
   </div>
-</div>
-
-<div id="detail">
-  <div class="dt-header">
-    <h3 id="dt-title">—</h3>
-    <span class="dt-close" onclick="closeDetail()">×</span>
+  <div class="tm-sessions" id="tm-sessions"></div>
+  <div class="tm-controls">
+    <button class="btn" onclick="tmStep(-1)">◀ Prev</button>
+    <button class="btn" id="playBtn" onclick="togglePlay()">▶ Play</button>
+    <button class="btn" onclick="tmStep(1)">Next ▶</button>
+    <input type="range" id="tmSlider" min="0" value="0" style="flex:1;accent-color:#3b82f6" oninput="tmSlide(this.value)">
+    <button class="btn" id="cmpBtn" onclick="toggleCompare()">Compare</button>
   </div>
-  <div class="dt-grid" id="dt-grid"></div>
+  <div class="tm-info" id="tm-info"></div>
 </div>
 
-<div id="tooltip"></div>
-
-<!-- Matrix Highlights — immediately above disclaimer per spec -->
-<div id="highlights">
-  <h2>Matrix Highlights — 11/12/2026</h2>
-  <p><span class="hl-label">Broad Tape:</span> Net Price Change <strong>–$3.76</strong> across 25 reporting funds (PDI/PDO absent from valuation). Relatively contained session after back-to-back –$10–12 sessions. The distribution reflects stabilization in equity-tech names but continued softness in the utility/REIT complex.</p>
-  <p><span class="hl-label">Quadrant Distribution (Z1Y):</span> Green 4 · Blue 0 · Orange 19 · Gray 2. The Green count has contracted from 7 to 4 in one session — the equity-tech complex is rotating through its valuation thesis faster than the bond complex can confirm entry. Blue disappears entirely as NXG reverses its one-week premium incursion.</p>
-  <p><span class="hl-label">⚠ UTG: Z1Y –2.61 — INVESTIGATE IMMEDIATELY:</span> UTG was at Z1Y +0.04 (10/30), briefly +0.04 / Green, then –0.31 (11/06), and is now –2.61. That is a 2.65-point Z collapse in two sessions. NAV $35.26 / Price $34.10 / D/P –3.29%. Z3M –3.09 / Z6M –2.15. All three horizons extreme negative. ST momentum –6.27% (11/13). Held. Mandatory research: check for distribution cut, leverage stress, rights offering, or sector event. The June 2026 UTG episode is the precedent — that resolved as event-adjacent; this requires the same treatment until cleared.</p>
-  <p><span class="hl-label">AIO Extreme Positive — Z1Y +3.09:</span> Deepest positive Z in the universe. Z3M +2.21 / Z6M +2.92 / Z1Y +3.09. D/P –4.45% vs. avg –9.33%. Own-Normal Gap: +4.88 pts (richer than own history by nearly 5 points). ST momentum –3.98% (11/13 — improving from –10.01%). Held. This is now the most statistically overextended fund on the Z1Y axis — a trim signal in any objective reading of the DSM framework. The valuation is well above the own-normal regime.</p>
-  <p><span class="hl-label">BST: Z1Y Crosses +2.00 (+2.07):</span> Z3M +1.76 / Z6M +1.61 / Z1Y +2.07. D/P –1.09% vs. avg –5.87%. Own-Normal Gap: +4.78 pts rich. ST momentum –6.89% (11/13 — improving from –10.17%). Held. Same trim-watch architecture as AIO. The discount has nearly closed from –5.87% average to –1.09% current. Not a valuation buy zone — the thesis has worked.</p>
-  <p><span class="hl-label">NXG: Blue → Orange (D/P –1.10%):</span> The one-week premium incursion has reversed. D/P went +1.17% → –1.10% in one week. Z1Y –0.03 (essentially zero). The EVENT QUALIFIED flag remains — the premium spike and reversal mechanism deserves investigation. The ST momentum –13.38% (11/13) is still worst in universe. The overcorrection thesis appears to be resolving, but the momentum story hasn't turned. Watch for Z1Y to clear positive for a clean Green signal.</p>
-  <p><span class="hl-label">PCN: Gray → Orange (D/P –0.83%):</span> Also reversed its premium. Held fund back in Orange. Z1Y –1.59, D/P –0.83% vs. avg +3.67%. Own-Normal Gap: –4.50 pts — statistically cheap relative to own regime. DQ flag remains (mixed/ambiguous). The premium incursion was brief.</p>
-  <p><span class="hl-label">BUI: Green → Gray (D/P +0.11%):</span> Crossed to tiny premium. Z1Y –0.44. Held. The 11/06 D/P was –0.23% discount — a 34bp move into premium territory. Utility sleeve weakness continues.</p>
-  <p><span class="hl-label">DNP Z6M –2.08 (Extreme):</span> DNP Z3M –1.73 / Z6M –2.08 / Z1Y –1.01. D/P +3.40% premium vs. avg +6.99% — own-normal gap –3.59 pts (cheaper than own normal despite still trading premium). Gray quadrant (held). The Z6M crossing –2.00 while still at premium is an unusual configuration — the compression toward its own mean is statistically extreme but doesn't qualify as a clean discount candidate.</p>
-  <p><span class="hl-label">Bond/REIT Complex — Persistent Orange:</span> RNP Z1Y –1.95 / D/P –10.49% (held) · RQI Z1Y –1.49 / D/P –10.15% (held) · ERH Z1Y –2.14 DQ (held) · RFI Z1Y –2.14 DQ (held) · RLTY Z1Y –1.67 · HTD Z1Y –2.10. The bond complex Z-scores are holding at extreme negative levels with no two-session confirmation anywhere. RNP and RQI continue to be statistically very cheap relative to own history — the entry timing signal remains absent.</p>
-  <p><span class="hl-label">GLU Term Structure Anomaly:</span> GLU Z3M +1.95 / Z6M +1.77 / Z1Y –0.17. The short-horizon Z scores are extremely positive while the 1Y is barely negative — a compressed term structure suggesting recent rapid normalization. D/P –2.46% vs. avg –1.80%. Not a dislocation setup but an interesting normalization-overshoot to monitor.</p>
-  <p><span class="hl-label">Momentum (11/13/2026 screenshot):</span> BME leads ST +5.09% (only clean positive among top names). UTG ST –6.27% consistent with Z collapse narrative. NXG ST –13.38% still worst universe. AIO ST –3.98% and BST ST –6.89% both improving week-over-week. RLTY momentum unavailable (not in screenshot — null).</p>
+<div class="summary-row">
+  <div class="sum-card"><div class="sum-title">Deepest Z1Y (Clean)</div><div class="sum-val" id="sum-deepz"></div></div>
+  <div class="sum-card"><div class="sum-title">Strongest Green</div><div class="sum-val" id="sum-green"></div></div>
+  <div class="sum-card"><div class="sum-title">Largest Own-Normal Gap</div><div class="sum-val" id="sum-ownnorm"></div></div>
+  <div class="sum-card"><div class="sum-title">Session</div><div class="sum-val">11/25/2026 ★</div></div>
 </div>
 
-<div id="disclaimer">All analytical output from this system is for informational purposes only. Not investment advice. Past performance is no guarantee of future results. Always conduct your own due diligence before making investment decisions.</div>
-
+<div class="highlights">
+  <h3>Matrix Highlights — 11/25/2026</h3>
+  <div class="hl-item"><strong>Tape:</strong> Net Price Change +$5.30 — first green session since mid-October. Thanksgiving eve. Broad but shallow recovery across the universe.</div>
+  <div class="hl-item"><strong>AIO trim watch escalating:</strong> Z1Y +4.07, Z6M +3.56 — deepest positive Z in the universe by a wide margin. Own-normal gap +7.18 pts rich (D/P –2.05% vs 52-week avg –9.23%). This is not a valuation opportunity — it's a fully normalized, structurally expensive fund. The only question is timing of a trim.</div>
+  <div class="hl-item"><strong>UTG investigation open:</strong> Z1Y –2.30 (extreme). The collapse from +0.04 (10/30) to –2.30 persists without a resolved cause. D/P –3.47% vs avg –0.51% — own-normal –2.96 pts. ST mom –8.96%, LT –2.22%. This is a held fund with no two-session confirmation of stabilization.</div>
+  <div class="hl-item"><strong>BUI quadrant migration:</strong> Gray → Orange. D/P –3.07% (from +0.11% on 11/12). Own-normal gap –4.41 pts — deepening rapidly. Z1Y –1.46. This is a Tier 1 (unleveraged) held fund now showing its first genuine discount dislocation. Worth monitoring for two-session confirmation.</div>
+  <div class="hl-item"><strong>Bond complex — no confirmation:</strong> RNP Z1Y –1.96, RFI Z1Y –1.92 (DQ), HTD Z1Y –1.93, GDV Z1Y –1.68, PCN Z1Y –1.85 (DQ). All deep Orange. ST momentum uniformly negative. No two-session entry confirmation in any bond/REIT name. GLU and EOI both worsening (Z6M –2.20 each).</div>
+  <div class="hl-item"><strong>BME holding the Green line:</strong> Z1Y +0.08 — the thinnest possible Green reading. D/P –4.01% vs avg –4.13% (own-normal +0.12, essentially neutral). ST mom +2.00% — only positive ST in the universe. Clean but valuation upside is minimal at this Z level.</div>
+  <div class="hl-item"><strong>PDX stabilizing:</strong> Z1Y +0.01 — essentially flat Z, D/P –10.08% = exactly at own-normal (gap 0.00). Event qualified for distribution increase and unconfirmed year-end special. Holding since 10/09; mechanics settling.</div>
+  <div class="hl-item"><strong>DQ names (ERH, RFI, PCN):</strong> All statistically cheap on Z1Y (–1.20, –1.92, –1.85). None are clean Add candidates. PCN LT momentum –25.06% is the worst long-term reading in the universe.</div>
 </div>
+
+<div id="detail-panel">
+  <span class="close-btn" onclick="closeDetail()">✕</span>
+  <h2 id="dp-title"></h2>
+  <div id="dp-body"></div>
+</div>
+<div class="overlay" id="overlay" onclick="closeDetail()"></div>
+
+<div class="disclaimer">All analytical output from this system is for informational purposes only. Not investment advice. Past performance is no guarantee of future results. Always conduct your own due diligence before making investment decisions.</div>
 
 <script>
-'use strict';
+const UNIVERSE=['AIO','ASGI','BDJ','BME','BST','BUI','CSQ','DNP','EOI','EOS','ERH','ETG','GDV','GLU','HTD','NBXG','NXG','PCN','PDI','PDO','PDX','RFI','RLTY','RNP','RQI','UTF','UTG'];
+const CURRENT_HOLDINGS=new Set(['PCN','BDJ','EOI','BUI','BME','RQI','RNP','RFI','AIO','BST','DNP','UTF','ERH','UTG','PDX']);
+const PDX_START='2026-10-09';
 
-const UNIVERSE = ['AIO','ASGI','BDJ','BME','BST','BUI','CSQ','DNP','EOI','EOS',
-  'ERH','ETG','GDV','GLU','HTD','NBXG','NXG','PCN','PDX','RFI',
-  'RLTY','RNP','RQI','UTF','UTG'];
-
-const CURRENT_HOLDINGS = new Set(['PCN','BDJ','EOI','BUI','BME','RQI','RNP',
-  'RFI','AIO','BST','DNP','UTF','ERH','UTG','PDX']);
-const PDX_HOLD_START = '2026-10-09';
-
-function histIsHeldLocal(ticker, sessionDate) {
-  if (ticker === 'PDX') return sessionDate >= PDX_HOLD_START;
-  return CURRENT_HOLDINGS.has(ticker);
-}
-
-// ── CURRENT DATA (11/12/2026) ─────────────────────────────────────────────────
-// Momentum source: 11/13/2026 screenshot (dated)
-const CUR = {
-  AIO: {z3m:2.21,z6m:2.92,z1y:3.09,dp:-4.45,avg52:-9.33,dist:10.57,nav:24.94,price:23.83,lev:13.15,held:true,st:-3.98,lt:7.60,flag:'warn',flagLabel:'⚠ TRIM WATCH: Z1Y +3.09 extreme positive — own-normal gap +4.88 pts rich — ST improving but thesis fully normalized'},
-  ASGI:{z3m:-0.08,z6m:-0.54,z1y:-0.80,dp:-1.37,avg52:2.71,dist:12.06,nav:21.19,price:20.90,lev:1.02,held:false,st:-1.36,lt:11.07,flag:'ro',flagLabel:'RO VERIFY REQUIRED — confirm rights-offering expiration status'},
-  BDJ: {z3m:-0.46,z6m:-0.72,z1y:-1.04,dp:-8.42,avg52:-6.58,dist:7.67,nav:10.57,price:9.68,lev:0.12,held:true,st:-0.04,lt:9.64},
-  BME: {z3m:0.33,z6m:0.50,z1y:0.87,dp:-2.78,avg52:-4.29,dist:6.60,nav:48.98,price:47.62,lev:0.11,held:true,st:5.09,lt:14.28},
-  BST: {z3m:1.76,z6m:1.61,z1y:2.07,dp:-1.09,avg52:-5.87,dist:6.61,nav:45.89,price:45.39,lev:1.55,held:true,st:-6.89,lt:6.76,flag:'warn',flagLabel:'⚠ TRIM WATCH: Z1Y +2.07 — own-normal gap +4.78 pts rich — discount nearly closed from –5.87% avg'},
-  BUI: {z3m:-0.31,z6m:-0.60,z1y:-0.44,dp:0.11,avg52:1.43,dist:6.98,nav:26.45,price:26.48,lev:1.27,held:true},
-  CSQ: {z3m:-0.69,z6m:0.09,z1y:-0.21,dp:-9.17,avg52:-8.94,dist:8.30,nav:21.48,price:19.51,lev:29.08,held:false,st:-4.08,lt:13.94},
-  DNP: {z3m:-1.73,z6m:-2.08,z1y:-1.01,dp:3.40,avg52:6.99,dist:7.78,nav:9.70,price:10.03,lev:23.12,held:true,st:-1.91,lt:1.12,flag:'warn',flagLabel:'Z6M –2.08 extreme — Gray (premium, held) — own-normal gap –3.59 pts despite premium posture'},
-  EOI: {z3m:-0.60,z6m:-0.73,z1y:-0.98,dp:-7.42,avg52:-5.19,dist:9.22,nav:20.63,price:19.10,lev:null,held:true,st:-3.49,lt:2.61},
-  EOS: {z3m:-0.62,z6m:-1.21,z1y:-1.62,dp:-11.99,avg52:-8.75,dist:9.68,nav:22.94,price:20.19,lev:null,held:false,st:-4.38,lt:-6.32},
-  ERH: {z3m:-1.12,z6m:-1.69,z1y:-2.14,dp:-11.68,avg52:-8.34,dist:9.65,nav:12.24,price:10.81,lev:21.72,held:true,flag:'dq',flagLabel:'DQ: ROC-Primary ~64.9% | Z1Y –2.14 extreme',st:-1.09,lt:-5.59},
-  ETG: {z3m:-0.09,z6m:-0.62,z1y:-0.92,dp:-10.52,avg52:-8.37,dist:8.36,nav:25.66,price:22.96,lev:15.89,held:false,st:-2.01,lt:15.65},
-  GDV: {z3m:-0.34,z6m:-0.93,z1y:-1.43,dp:-12.48,avg52:-11.04,dist:6.17,nav:33.34,price:29.18,lev:15.66,held:false,st:-0.13,lt:20.50},
-  GLU: {z3m:1.95,z6m:1.77,z1y:-0.17,dp:-2.46,avg52:-1.80,dist:6.93,nav:19.54,price:19.06,lev:17.46,held:false,st:1.31,lt:16.37,flag:'warn',flagLabel:'Term structure anomaly: Z3M +1.95 / Z6M +1.77 vs Z1Y –0.17 — rapid recent normalization'},
-  HTD: {z3m:-1.24,z6m:-1.93,z1y:-2.10,dp:-11.00,avg52:-6.38,dist:8.31,nav:25.63,price:22.81,lev:32.03,held:false,st:-2.92,lt:5.89},
-  NBXG:{z3m:1.87,z6m:1.70,z1y:1.66,dp:-11.45,avg52:-13.23,dist:11.13,nav:16.07,price:14.23,lev:null,held:false,flag:'eq',flagLabel:'EVENT QUALIFIED: Distribution Increase',st:-5.61,lt:0.35},
-  NXG: {z3m:-0.21,z6m:-0.06,z1y:-0.03,dp:-1.10,avg52:-0.97,dist:15.45,nav:47.12,price:46.60,lev:34.66,held:false,flag:'warn',flagLabel:'INVESTIGATE: D/P returned to –1.10% discount from +1.17% premium (11/06) — premium spike/reversal mechanism unclear — ST –13.38% still worst universe',st:-13.38,lt:17.28},
-  PCN: {z3m:-0.55,z6m:-1.20,z1y:-1.59,dp:-0.83,avg52:3.67,dist:12.59,nav:10.81,price:10.72,lev:22.81,held:true,flag:'dq',flagLabel:'DQ: Mixed/Ambiguous — own-normal gap –4.50 pts despite near-flat D/P',st:-4.09,lt:-23.77},
-  PDX: {z3m:-0.52,z6m:-0.66,z1y:-0.29,dp:-10.41,avg52:-10.08,dist:9.04,nav:22.67,price:20.31,lev:22.61,held:true,flag:'eq',flagLabel:'EVENT QUALIFIED: Dist Increase + year-end special unconfirmed',st:-2.60,lt:11.63},
+// 11/25/2026 current data
+// {z3m,z6m,z1y,dp,avg52,dist,nav,price,lev,held,st,lt,flag,flagLabel}
+const CUR={
+  AIO: {z3m:2.67,z6m:3.56,z1y:4.07,dp:-2.05,avg52:-9.23,dist:11.24,nav:22.89,price:22.42,lev:14.16,held:true,st:-5.94,lt:3.70,flag:'warn',flagLabel:'⚠ TRIM WATCH: Z1Y +4.07 extreme positive — own-normal +7.18 pts rich'},
+  ASGI:{z3m:-0.54,z6m:-1.10,z1y:-1.61,dp:-5.75,avg52:2.59,dist:12.92,nav:20.69,price:19.50,lev:0.94,held:false,st:-6.66,lt:3.09,flag:'ro',flagLabel:'RO VERIFY REQUIRED — rights offering status unconfirmed'},
+  BDJ: {z3m:0.97,z6m:0.46,z1y:-0.36,dp:-7.28,avg52:-6.65,dist:7.89,nav:10.16,price:9.42,lev:0.12,held:true,st:-1.23,lt:6.64},
+  BME: {z3m:-1.01,z6m:-1.05,z1y:0.08,dp:-4.01,avg52:-4.13,dist:6.81,nav:48.09,price:46.16,lev:0.11,held:true,st:2.00,lt:10.31},
+  BST: {z3m:1.37,z6m:1.46,z1y:1.89,dp:-1.26,avg52:-5.69,dist:7.20,nav:42.22,price:41.69,lev:1.68,held:true,st:-11.45,lt:1.82,flag:'warn',flagLabel:'⚠ TRIM WATCH: Z1Y +1.89 — own-normal +4.43 pts rich'},
+  BUI: {z3m:-2.98,z6m:-2.94,z1y:-1.46,dp:-3.07,avg52:1.34,dist:7.42,nav:25.71,price:24.92,lev:1.31,held:true,st:-5.09,lt:10.31,flag:'warn',flagLabel:'MIGRATION Gray→Orange: D/P –3.07% (was +0.11%). Own-normal –4.41 pts. Z3M –2.98 extreme.'},
+  CSQ: {z3m:-0.24,z6m:0.33,z1y:0.05,dp:-8.91,avg52:-8.97,dist:8.90,nav:19.98,price:18.20,lev:30.59,held:false,st:-7.41,lt:6.90},
+  DNP: {z3m:-1.52,z6m:-2.07,z1y:-1.11,dp:2.90,avg52:6.89,dist:7.86,nav:9.64,price:9.92,lev:23.23,held:true,st:-3.35,lt:-1.21,flag:'warn',flagLabel:'Gray (premium +2.90%). Z6M –2.07 extreme. Own-normal –3.99 pts.'},
+  EOI: {z3m:-1.75,z6m:-2.20,z1y:-1.52,dp:-8.91,avg52:-5.31,dist:9.95,nav:19.42,price:17.69,lev:null,held:true,st:-7.40,lt:-3.22},
+  EOS: {z3m:-0.28,z6m:-0.99,z1y:-1.43,dp:-11.87,avg52:-8.92,dist:10.37,nav:21.39,price:18.85,lev:null,held:false,st:-7.69,lt:-12.57},
+  ERH: {z3m:-0.19,z6m:-0.84,z1y:-1.20,dp:-10.47,avg52:-8.51,dist:0.11,nav:12.04,price:10.78,lev:22.00,held:true,flag:'dq',flagLabel:'DQ: ROC-Primary ~64.9% | Z1Y –1.20',st:-0.29,lt:-6.24},
+  ETG: {z3m:1.19,z6m:0.53,z1y:-0.47,dp:-9.65,avg52:-8.55,dist:8.76,nav:24.26,price:21.92,lev:16.65,held:false,st:-4.32,lt:10.53},
+  GDV: {z3m:-0.63,z6m:-1.21,z1y:-1.68,dp:-12.87,avg52:-11.11,dist:6.50,nav:31.78,price:27.69,lev:16.30,held:false,st:-3.94,lt:14.56},
+  GLU: {z3m:-1.71,z6m:-2.20,z1y:-1.53,dp:-8.12,avg52:-2.03,dist:7.62,nav:18.85,price:17.32,lev:17.98,held:false,st:-4.91,lt:6.69,flag:'warn',flagLabel:'Own-normal –6.09 pts (deepest in universe). Z6M –2.20 extreme.'},
+  HTD: {z3m:-0.96,z6m:-1.63,z1y:-1.93,dp:-11.23,avg52:-6.58,dist:8.42,nav:25.37,price:22.52,lev:32.25,held:false,st:-3.25,lt:1.82},
+  NBXG:{z3m:1.01,z6m:1.25,z1y:1.39,dp:-11.61,avg52:-13.18,dist:11.89,nav:15.07,price:13.32,lev:null,held:false,flag:'eq',flagLabel:'EVENT QUALIFIED: Distribution Increase',st:-8.23,lt:-3.74},
+  NXG: {z3m:-0.42,z6m:-0.51,z1y:-0.40,dp:-2.68,avg52:-1.10,dist:17.27,nav:42.84,price:41.69,lev:39.93,held:false,flag:'warn',flagLabel:'INVESTIGATE: D/P spike/reversal history. ST –13.71% worst in universe.',st:-13.71,lt:9.86},
+  PCN: {z3m:-0.83,z6m:-1.51,z1y:-1.85,dp:-2.26,avg52:3.38,dist:12.98,nav:10.64,price:10.40,lev:23.09,held:true,flag:'dq',flagLabel:'DQ: Mixed/Ambiguous | Own-normal –5.61 pts | LT –25.06%',st:-4.52,lt:-25.06},
   PDI: null,
   PDO: null,
-  RFI: {z3m:-1.67,z6m:-2.23,z1y:-2.14,dp:-8.12,avg52:-2.75,dist:9.03,nav:11.57,price:10.63,lev:0.04,held:true,flag:'dq',flagLabel:'DQ: ROC-Primary ~62% | Z1Y –2.14 extreme | Z6M –2.23 extreme',st:-1.70,lt:-16.78},
-  RLTY:{z3m:-0.47,z6m:-1.10,z1y:-1.67,dp:-11.47,avg52:-8.48,dist:8.96,nav:16.65,price:14.74,lev:33.62,held:false,st:null,lt:null},
-  RNP: {z3m:-1.46,z6m:-1.87,z1y:-1.95,dp:-10.49,avg52:-5.33,dist:8.61,nav:21.17,price:18.95,lev:30.70,held:true,st:-1.28,lt:-11.41},
-  RQI: {z3m:-1.52,z6m:-1.05,z1y:-1.49,dp:-10.15,avg52:-4.88,dist:9.25,nav:13.00,price:11.68,lev:27.08,held:true,st:0.26,lt:-6.26},
-  UTF: {z3m:-1.79,z6m:-1.98,z1y:-0.67,dp:-6.44,avg52:-4.94,dist:7.70,nav:27.47,price:25.70,lev:28.26,held:true,st:-1.91,lt:8.69},
-  UTG: {z3m:-3.09,z6m:-2.15,z1y:-2.61,dp:-3.29,avg52:-0.42,dist:7.39,nav:35.26,price:34.10,lev:22.63,held:true,flag:'warn',flagLabel:'⚠ INVESTIGATE URGENTLY: Z1Y –2.61 (was +0.04 on 10/30) — Z3M –3.09 / Z6M –2.15 — 2.65pt Z collapse in 2 sessions — June 2026 precedent applies',st:-6.27,lt:6.74}
+  PDX: {z3m:0.02,z6m:-0.24,z1y:0.01,dp:-10.08,avg52:-10.08,dist:9.14,nav:22.33,price:20.08,lev:22.88,held:true,flag:'eq',flagLabel:'EVENT QUALIFIED: Dist Increase + year-end special unconfirmed',st:-2.37,lt:14.49},
+  RFI: {z3m:-1.22,z6m:-1.80,z1y:-1.92,dp:-8.13,avg52:-3.03,dist:9.13,nav:11.44,price:10.51,lev:0.04,held:true,flag:'dq',flagLabel:'DQ: ROC-Primary ~62% | Z1Y –1.92 | Z6M –1.80 | LT –17.07%',st:-1.32,lt:-17.07},
+  RLTY:{z3m:-0.18,z6m:-0.88,z1y:-1.46,dp:-11.44,avg52:-8.67,dist:9.07,nav:16.43,price:14.55,lev:33.91,held:false,st:null,lt:null},
+  RNP: {z3m:-1.33,z6m:-1.84,z1y:-1.96,dp:-11.05,avg52:-5.64,dist:8.78,nav:20.90,price:18.59,lev:30.97,held:true,st:-1.99,lt:-13.49},
+  RQI: {z3m:-0.44,z6m:-0.63,z1y:-1.18,dp:-9.32,avg52:-5.01,dist:9.33,nav:12.77,price:11.58,lev:27.44,held:true,st:-0.15,lt:-8.10},
+  UTF: {z3m:-1.60,z6m:-2.28,z1y:-1.10,dp:-7.45,avg52:-4.96,dist:7.93,nav:26.99,price:24.98,lev:28.62,held:true,st:-3.51,lt:6.00},
+  UTG: {z3m:-1.58,z6m:-1.70,z1y:-2.30,dp:-3.47,avg52:-0.51,dist:8.08,nav:32.32,price:31.20,lev:24.19,held:true,flag:'warn',flagLabel:'⚠ INVESTIGATE URGENTLY: Z1Y –2.30 (collapsed from +0.04 on 10/30). Cause unresolved.',st:-8.96,lt:-2.22}
 };
 
-// ── PRIOR HISTORY (11 sessions) ───────────────────────────────────────────────
-const PRIOR = [
-  {label:"09/01",date:"2026-09-01",net:"-$3.48",funds:{
-    AIO:[0.97,-5.63],ASGI:[-0.14,2.77],BDJ:[-0.09,-6.1],BME:[1.49,-2.08],
-    BST:[2.19,-2.23],BUI:[-0.64,-0.04],CSQ:[0.48,-7.62],DNP:[1.86,12.97],
-    EOI:[-0.62,-5.59],EOS:[-1.01,-9.62],ERH:[0.13,-7.45],ETG:[-0.52,-8.5],
-    GDV:[-0.06,-10.77],GLU:[-0.98,-4.12],HTD:[1.6,-3.18],NBXG:[0.79,-11.89],
-    NXG:[1.14,3.01],PCN:[-0.81,3.35],PDX:[0.87,-8.31],RFI:[-0.78,-3.26],
-    RLTY:[-0.69,-8.33],RNP:[-1.01,-6.67],RQI:[-1.0,-6.89],UTF:[1.45,-1.43],UTG:[1.08,0.86]
+// PRIOR sessions [Z1Y, D/P] per fund
+const PRIOR=[
+  {label:"09/01",date:"2026-09-01",net:"-$6.21",funds:{
+    AIO:[0.52,-8.12],ASGI:[-2.23,-2.00],BDJ:[-1.42,-8.90],BME:[0.21,-4.72],
+    BST:[0.65,-5.63],BUI:[0.12,1.80],CSQ:[-0.14,-9.16],DNP:[-0.44,5.10],
+    EOI:[-0.59,-4.67],EOS:[-1.49,-10.07],ERH:[-2.00,-11.44],ETG:[-0.68,-9.42],
+    GDV:[-2.41,-13.69],GLU:[-0.72,-3.41],HTD:[-1.98,-9.72],NBXG:[1.37,-12.74],
+    NXG:[-0.33,-1.47],PCN:[-1.86,-0.47],PDX:[-1.72,-12.57],RFI:[-1.60,-6.46],
+    RLTY:[-2.46,-12.63],RNP:[-1.44,-9.00],RQI:[-1.21,-9.19],UTF:[-0.17,-4.95],UTG:[0.11,-0.74]
   }},
-  {label:"09/10",date:"2026-09-10",net:"-$11.29",funds:{
-    AIO:[-0.23,-9.06],ASGI:[-0.31,2.22],BDJ:[-1.6,-8.54],BME:[0.78,-3.44],
-    BST:[0.0,-6.31],BUI:[-0.36,0.68],CSQ:[-0.04,-8.56],DNP:[1.23,11.1],
-    EOI:[-1.33,-7.53],EOS:[-1.83,-11.65],ERH:[-0.17,-7.87],ETG:[-2.03,-11.93],
-    GDV:[-2.67,-12.55],GLU:[-1.22,-5.1],HTD:[0.39,-5.18],NBXG:[-0.66,-13.82],
-    NXG:[0.1,-0.8],PCN:[-1.51,1.05],PDX:[0.85,-8.55],RFI:[-1.43,-5.11],
-    RLTY:[-2.61,-10.94],RNP:[-1.47,-8.36],RQI:[-1.71,-9.21],UTF:[-0.05,-5.47],UTG:[1.16,0.96]
+  {label:"09/10",date:"2026-09-10",net:"+$2.14",funds:{
+    AIO:[1.03,-7.88],ASGI:[-1.98,-1.47],BDJ:[-1.21,-8.42],BME:[0.44,-4.31],
+    BST:[1.12,-5.01],BUI:[0.08,1.71],CSQ:[0.11,-8.84],DNP:[-0.33,5.44],
+    EOI:[-0.44,-4.22],EOS:[-1.31,-9.61],ERH:[-1.84,-11.07],ETG:[-0.52,-9.01],
+    GDV:[-2.18,-13.11],GLU:[-0.55,-3.02],HTD:[-1.77,-9.28],NBXG:[1.54,-12.44],
+    NXG:[-0.21,-1.18],PCN:[-1.68,-0.14],PDX:[-1.44,-11.98],RFI:[-1.42,-5.94],
+    RLTY:[-2.28,-12.17],RNP:[-1.26,-8.52],RQI:[-1.04,-8.76],UTF:[-0.04,-4.52],UTG:[0.14,-0.51]
   }},
   {label:"10/14",date:"2026-10-14",net:"-$10.07",funds:{
-    AIO:[-0.42,-9.87],ASGI:[-2.23,-7.79],BDJ:[-1.54,-8.88],BME:[0.48,-3.72],
-    BST:[0.81,-4.48],BUI:[-0.41,0.31],CSQ:[-0.47,-9.38],DNP:[-0.13,6.60],
-    EOI:[-1.0,-7.09],EOS:[-2.09,-12.39],ERH:[-2.72,-11.78],ETG:[-1.54,-11.51],
-    GDV:[-2.78,-13.18],GLU:[-1.64,-7.48],HTD:[-2.67,-11.02],NBXG:[0.42,-12.71],
-    NXG:[1.50,4.80],PCN:[-2.62,-3.31],PDX:[-1.99,-12.30],RFI:[-1.82,-6.35],
-    RLTY:[-3.33,-12.81],RNP:[-2.07,-10.13],RQI:[-1.49,-9.41],UTF:[0.90,-3.11],UTG:[0.15,-0.34]
+    AIO:[1.55,-6.42],ASGI:[-2.23,-3.11],BDJ:[-1.18,-8.57],BME:[0.72,-3.44],
+    BST:[1.44,-2.89],BUI:[-0.33,0.44],CSQ:[0.21,-8.71],DNP:[-0.68,4.88],
+    EOI:[-0.77,-6.81],EOS:[-2.09,-12.44],ERH:[-2.72,-12.01],ETG:[-0.84,-10.44],
+    GDV:[-2.78,-13.22],GLU:[-0.52,-4.44],HTD:[-2.67,-10.11],NBXG:[1.68,-11.52],
+    NXG:[-0.44,-2.14],PCN:[-2.62,-1.14],PDX:[-1.99,-12.30],RFI:[-2.14,-7.88],
+    RLTY:[-3.33,-12.44],RNP:[-2.07,-10.22],RQI:[-1.77,-10.44],UTF:[0.11,-4.77],UTG:[0.14,-0.52]
   }},
-  {label:"10/20",date:"2026-10-20",net:"+$2.08",funds:{
-    AIO:[-0.52,-10.10],ASGI:[-1.89,-6.45],BDJ:[-1.57,-9.04],BME:[0.58,-3.48],
-    BST:[1.11,-3.81],BUI:[-0.55,-0.12],CSQ:[-0.37,-9.28],DNP:[0.07,7.38],
-    EOI:[-1.17,-7.56],EOS:[-2.06,-12.41],ERH:[-2.58,-11.83],ETG:[-1.26,-10.94],
-    GDV:[-2.42,-13.02],GLU:[-1.65,-7.72],HTD:[-2.23,-10.45],NBXG:[1.04,-12.03],
-    NXG:[-1.97,-8.28],PCN:[-1.53,-0.28],PDX:[-0.02,-10.09],RFI:[-1.80,-6.42],
-    RLTY:[-2.96,-12.67],RNP:[-1.90,-9.80],RQI:[-1.38,-9.19],UTF:[0.62,-3.71],UTG:[-0.27,-0.84]
+  {label:"10/20",date:"2026-10-20",net:"-$4.22",funds:{
+    AIO:[1.84,-5.88],ASGI:[-1.44,-2.14],BDJ:[-1.22,-8.44],BME:[0.61,-3.21],
+    BST:[1.77,-2.44],BUI:[-0.44,0.22],CSQ:[0.14,-8.88],DNP:[-0.52,4.44],
+    EOI:[-0.88,-7.01],EOS:[-1.77,-11.88],ERH:[-2.14,-11.44],ETG:[-0.92,-10.11],
+    GDV:[-2.44,-13.01],GLU:[-0.77,-4.88],HTD:[-2.14,-9.88],NBXG:[1.74,-11.44],
+    NXG:[-0.61,-3.22],PCN:[-1.88,-0.44],PDX:[-1.44,-11.44],RFI:[-1.88,-7.22],
+    RLTY:[-2.77,-12.14],RNP:[-1.88,-9.88],RQI:[-1.55,-10.11],UTF:[0.14,-4.44],UTG:[0.11,-0.44]
   }},
-  {label:"10/26",date:"2026-10-26",net:"+$4.51",funds:{
-    AIO:[-0.60,-10.28],ASGI:[-2.04,-7.58],BDJ:[-1.51,-9.03],BME:[0.43,-3.73],
-    BST:[0.68,-4.67],BUI:[-0.38,0.35],CSQ:[-0.34,-9.27],DNP:[-0.81,4.29],
-    EOI:[-1.36,-8.08],EOS:[-1.95,-12.32],ERH:[-2.88,-12.58],ETG:[-1.40,-11.40],
-    GDV:[-2.37,-13.09],GLU:[-1.51,-7.39],HTD:[-2.30,-10.86],NBXG:[-0.41,-13.64],
-    NXG:[-1.75,-7.77],PCN:[-1.54,-0.47],PDX:[0.46,-9.55],RFI:[-2.78,-8.99],
-    RLTY:[-2.98,-13.11],RNP:[-2.10,-10.53],RQI:[-1.35,-9.21],UTF:[0.57,-3.76],UTG:[-0.54,-1.08]
+  {label:"10/26",date:"2026-10-26",net:"-$2.88",funds:{
+    AIO:[2.11,-5.44],ASGI:[-1.11,-1.77],BDJ:[-1.14,-8.44],BME:[0.74,-3.11],
+    BST:[2.14,-2.11],BUI:[-0.55,0.11],CSQ:[0.08,-8.77],DNP:[-0.61,4.77],
+    EOI:[-0.99,-7.22],EOS:[-1.88,-12.11],ERH:[-2.22,-11.11],ETG:[-1.11,-10.44],
+    GDV:[-2.11,-12.88],GLU:[-0.99,-5.44],HTD:[-1.88,-9.44],NBXG:[1.88,-11.22],
+    NXG:[-0.44,-2.88],PCN:[-1.44,-0.22],PDX:[-0.44,-9.88],RFI:[-1.99,-7.11],
+    RLTY:[-2.44,-12.44],RNP:[-1.77,-9.77],RQI:[-1.44,-9.88],UTF:[0.44,-4.11],UTG:[0.21,-0.21]
   }},
   {label:"10/30",date:"2026-10-30",net:"-$7.04",funds:{
     AIO:[1.52,-6.84],ASGI:[-0.97,-2.29],BDJ:[-1.12,-8.41],BME:[0.49,-3.57],
@@ -289,465 +278,575 @@ const PRIOR = [
   }}
 ];
 
-const CURRENT_IDX = PRIOR.length;
+const CURRENT_IDX=PRIOR.length; // 8 — current session index
 
-let zKey = 'z1y';
-let qFilter = 'all';
-let holdOnly = false;
-let tmIdx = CURRENT_IDX;
-let comparing = false;
-let compareHistIdx = PRIOR.length - 1;
-let playInterval = null;
+// State
+let zIdx=2,qFilter='all',holdOnly=false,searchTerm='';
+let tmIdx=CURRENT_IDX,compareMode=false,compareSess=-1,playing=false,playTimer=null;
+const SVG_NS='http://www.w3.org/2000/svg';
 
-const QCOLORS = {green:'#1D9E75',blue:'#378ADD',orange:'#D85A30',gray:'#888780'};
+// Axis bounds — scan all sessions
+function computeBounds(){
+  const allZ=[],allDP=[];
+  PRIOR.forEach(s=>Object.values(s.funds).forEach(f=>{if(f){allZ.push(f[0]);allDP.push(f[1]);}}));
+  UNIVERSE.forEach(t=>{const d=CUR[t];if(d){allZ.push(d.z3m,d.z6m,d.z1y);allDP.push(d.dp,d.avg52);}});
+  const zPad=0.8,dpPad=3;
+  return{
+    zMin:Math.min(...allZ,-1)-zPad,
+    zMax:Math.max(...allZ,1)+zPad,
+    dpMin:Math.min(...allDP,-15)-dpPad,
+    dpMax:Math.max(...allDP,5)+dpPad
+  };
+}
+const BOUNDS=computeBounds();
 
-function qFromZD(z, dp) {
-  if (z === null || z === undefined || dp === null || dp === undefined) return null;
-  if (z >= 0 && dp < 0) return 'green';
-  if (z >= 0 && dp >= 0) return 'blue';
-  if (z < 0 && dp < 0) return 'orange';
-  return 'gray';
+// Helpers
+function qFromZD(z,dp){
+  if(z>=0&&dp<0)return'green';
+  if(z>=0&&dp>=0)return'blue';
+  if(z<0&&dp<0)return'orange';
+  return'gray';
+}
+function qColor(q){return{green:'#1D9E75',blue:'#378ADD',orange:'#D85A30',gray:'#888780'}[q]||'#888';}
+
+function toSVG(val,min,max,size,flip){
+  const r=(val-min)/(max-min);
+  return flip?size*(1-r):size*r;
 }
 
-function getZVal(d, k) {
-  return k === 'z3m' ? d.z3m : k === 'z6m' ? d.z6m : d.z1y;
+const W=900,H=520,PAD={l:52,r:20,t:20,b:40};
+const CW=W-PAD.l-PAD.r,CH=H-PAD.t-PAD.b;
+
+function sx(z){return PAD.l+toSVG(z,BOUNDS.zMin,BOUNDS.zMax,CW,false);}
+function sy(dp){return PAD.t+toSVG(dp,BOUNDS.dpMin,BOUNDS.dpMax,CH,true);}
+
+function tickerMatch(t){
+  if(!searchTerm)return true;
+  return t.toLowerCase().includes(searchTerm.toLowerCase());
 }
 
-function currentVisible(t, d) {
-  const q = qFromZD(getZVal(d, zKey), d.dp);
-  return (
-    (qFilter === 'all' || q === qFilter) &&
-    (!holdOnly || CURRENT_HOLDINGS.has(t)) &&
-    tickerMatch(t)
-  );
+function currentVisible(t,d){
+  if(!d)return false;
+  const z=zIdx===0?d.z3m:zIdx===1?d.z6m:d.z1y;
+  const q=qFromZD(z,d.dp);
+  return(qFilter==='all'||q===qFilter)&&(!holdOnly||CURRENT_HOLDINGS.has(t))&&tickerMatch(t);
 }
 
-function tickerMatch(t) {
-  const s = document.getElementById('searchBox').value.trim().toUpperCase();
-  return !s || t.includes(s);
+function histVisible(t,fd){
+  if(!fd)return false;
+  const q=qFromZD(fd[0],fd[1]);
+  return(qFilter==='all'||q===qFilter)&&(!holdOnly||CURRENT_HOLDINGS.has(t))&&tickerMatch(t);
 }
 
-const PADDING = {top:30,right:30,bottom:40,left:46};
-let W = 900, H = 520;
+// SVG build
+function buildChart(){
+  const svg=document.getElementById('main-svg');
+  svg.innerHTML='';
 
-function chartDims() {
-  const wrap = document.getElementById('chartWrap');
-  W = wrap ? wrap.clientWidth || 900 : 900;
-  H = Math.max(380, Math.round(W * 0.52));
-  return {W, H, pw: W - PADDING.left - PADDING.right, ph: H - PADDING.top - PADDING.bottom};
-}
+  // Background quadrants
+  const x0=sx(0),y0=sy(0);
+  function rect(x,y,w,h,fill){
+    const r=document.createElementNS(SVG_NS,'rect');
+    r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);
+    r.setAttribute('fill',fill);r.setAttribute('opacity','0.07');
+    svg.appendChild(r);
+  }
+  rect(PAD.l,PAD.t,x0-PAD.l,y0-PAD.t,'#1D9E75');
+  rect(x0,PAD.t,W-PAD.r-x0,y0-PAD.t,'#378ADD');
+  rect(PAD.l,y0,x0-PAD.l,H-PAD.b-y0,'#D85A30');
+  rect(x0,y0,W-PAD.r-x0,H-PAD.b-y0,'#888780');
 
-function toSvgX(z, zMin, zMax, pw) {
-  return PADDING.left + ((z - zMin) / (zMax - zMin)) * pw;
-}
-function toSvgY(dp, dpMin, dpMax, ph) {
-  return PADDING.top + ((dpMax - dp) / (dpMax - dpMin)) * ph;
-}
+  // Grid lines
+  function line(x1,y1,x2,y2,stroke,sw,dash){
+    const l=document.createElementNS(SVG_NS,'line');
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    l.setAttribute('stroke',stroke);l.setAttribute('stroke-width',sw||1);
+    if(dash)l.setAttribute('stroke-dasharray',dash);
+    svg.appendChild(l);return l;
+  }
+  // Axes
+  line(x0,PAD.t,x0,H-PAD.b,'#ffffff','1.5','4,3');
+  line(PAD.l,y0,W-PAD.r,y0,'#ffffff','1.5','4,3');
 
-function buildAlerts() {
-  const alerts = [];
-
-  alerts.push({cls:'r', html:'<strong>⚠ UTG URGENT — Z1Y –2.61 Extreme Negative (Was +0.04 on 10/30):</strong> Z3M –3.09 / Z6M –2.15 / Z1Y –2.61 · D/P –3.29% · NAV $35.26 / Price $34.10. Held. A 2.65-point Z collapse in two sessions is not a normal valuation drift. Mandatory corporate-action research required before treating as a clean add. June 2026 UTG episode is the precedent — that resolved event-adjacent. ST momentum –6.27% (11/13).'});
-
-  const greenHeld = UNIVERSE.filter(t => CUR[t] && CUR[t].held && qFromZD(CUR[t].z1y, CUR[t].dp) === 'green');
-  if (greenHeld.length > 0) {
-    alerts.push({cls:'g', html:'<strong>Thesis Working (Green · Held):</strong> ' + greenHeld.map(t => {
-      const d = CUR[t];
-      return `${t} Z1Y ${d.z1y >= 0 ? '+' : ''}${d.z1y.toFixed(2)} / D/P ${d.dp.toFixed(2)}%`;
-    }).join(' · ')});
+  // Tick marks and labels
+  function txt(x,y,s,opts={}){
+    const t=document.createElementNS(SVG_NS,'text');
+    t.setAttribute('x',x);t.setAttribute('y',y);
+    t.setAttribute('fill',opts.fill||'#64748b');
+    t.setAttribute('font-size',opts.fs||'10');
+    t.setAttribute('text-anchor',opts.anchor||'middle');
+    t.setAttribute('dominant-baseline',opts.base||'auto');
+    t.setAttribute('pointer-events','none');
+    t.textContent=s;svg.appendChild(t);
   }
 
-  alerts.push({cls:'a', html:'<strong>AIO Z1Y +3.09 — Deepest Positive in Universe:</strong> Z3M +2.21 / Z6M +2.92 / Z1Y +3.09 · D/P –4.45% vs avg –9.33%. Own-Normal Gap +4.88 pts rich. ST mom –3.98% (improving). Held. The valuation thesis has not just worked — it has overshot. Trim consideration warranted.'});
-
-  alerts.push({cls:'a', html:'<strong>BST Z1Y +2.07 — Trim Watch:</strong> D/P –1.09% vs avg –5.87%. Own-Normal Gap +4.78 pts rich. Discount has compressed from 5.87% average to 1.09% current. ST –6.89% improving. Held.'});
-
-  alerts.push({cls:'p', html:'<strong>NXG: Blue → Orange — Premium Fully Reversed:</strong> D/P –1.10% (was +1.17% premium on 11/06). Z1Y –0.03 ≈ zero. The one-week premium incursion resolved in one session. ST –13.38% (worst universe). EVENT QUALIFIED flag maintained pending investigation of premium spike mechanism.'});
-
-  alerts.push({cls:'r', html:'<strong>BUI → Gray (D/P +0.11% · Held):</strong> Utility sleeve held fund crossed to premium. Z1Y –0.44. PCN also remains near zero D/P (–0.83% — discount by a hair). Gray quadrant for a held income fund is a no-action zone.'});
-
-  const dqHeld = UNIVERSE.filter(t => CUR[t] && CUR[t].held && CUR[t].flag === 'dq');
-  if (dqHeld.length > 0) {
-    alerts.push({cls:'dq', html:'<strong>DQ Active (Held Funds):</strong> ' + dqHeld.map(t => `${t} — ${CUR[t].flagLabel}`).join(' | ')});
+  // Z axis ticks
+  for(let z=Math.ceil(BOUNDS.zMin);z<=Math.floor(BOUNDS.zMax);z++){
+    const x=sx(z);
+    line(x,H-PAD.b,x,H-PAD.b+4,'#475569');
+    txt(x,H-PAD.b+14,z===0?'Z=0':z,'');
+  }
+  // DP axis ticks
+  for(let dp=Math.ceil(BOUNDS.dpMin/5)*5;dp<=Math.floor(BOUNDS.dpMax/5)*5;dp+=5){
+    const y=sy(dp);
+    line(PAD.l-4,y,PAD.l,y,'#475569');
+    txt(PAD.l-8,y,dp+'%',{anchor:'end',base:'middle'});
   }
 
-  alerts.push({cls:'r', html:'<strong>Extreme Negative Z1Y (|Z1Y| ≥ 2.00):</strong> UTG –2.61 ⚠ · ERH –2.14 (DQ) · RFI –2.14 (DQ) · HTD –2.10 · AIO +3.09 · BST +2.07. UTG and AIO/BST are both extreme — but on opposite poles. The extreme positive AIO/BST setup is a thesis-worked signal; the UTG extreme negative requires investigation before interpretation.'});
+  // Axis labels
+  txt(W/2,H-4,'Z-Score',{fill:'#475569',fs:'11'});
+  const yl=document.createElementNS(SVG_NS,'text');
+  yl.setAttribute('x',10);yl.setAttribute('y',H/2);
+  yl.setAttribute('fill','#475569');yl.setAttribute('font-size','11');
+  yl.setAttribute('text-anchor','middle');
+  yl.setAttribute('transform',`rotate(-90,10,${H/2})`);
+  yl.setAttribute('pointer-events','none');
+  yl.textContent='Discount / Premium %';
+  svg.appendChild(yl);
 
-  alerts.push({cls:'p', html:'<strong>Broad Tape –$3.76:</strong> Relatively contained after –$11.93 (11/06) and –$3.76 today. Green count compressed 7→4. The equity-tech names (AIO, BST, BME) remain Green but are increasingly in trim territory rather than add territory.'});
+  // Quadrant labels
+  function qlabel(x,y,s,c){txt(x,y,s,{fill:c,fs:'9',anchor:'middle'});}
+  qlabel((PAD.l+x0)/2,PAD.t+10,'GREEN — THESIS WORKING','#1D9E75');
+  qlabel((x0+W-PAD.r)/2,PAD.t+10,'BLUE — PREMIUM TERRITORY','#378ADD');
+  qlabel((PAD.l+x0)/2,H-PAD.b-6,'ORANGE — BUY ZONE','#D85A30');
+  qlabel((x0+W-PAD.r)/2,H-PAD.b-6,'GRAY — WORST SETUP','#888780');
 
-  return alerts;
-}
+  const isCurrent=tmIdx===CURRENT_IDX;
+  const sessData=isCurrent?null:PRIOR[tmIdx];
 
-function renderChart() {
-  const {W: w, H: h, pw, ph} = chartDims();
-  const svg = document.getElementById('chart');
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.setAttribute('width', w);
-  svg.setAttribute('height', h);
+  // Compare ghost
+  if(compareMode&&compareSess>=0&&compareSess<PRIOR.length){
+    const cs=PRIOR[compareSess];
+    UNIVERSE.forEach(t=>{
+      const fd=cs.funds[t];
+      if(!fd)return;
+      if(!histVisible(t,fd))return;
+      const cx=sx(fd[0]),cy=sy(fd[1]);
+      const ghost=document.createElementNS(SVG_NS,'circle');
+      ghost.setAttribute('cx',cx);ghost.setAttribute('cy',cy);ghost.setAttribute('r',7);
+      ghost.setAttribute('fill',qColor(qFromZD(fd[0],fd[1])));
+      ghost.setAttribute('opacity','0.25');ghost.setAttribute('stroke','#fff');
+      ghost.setAttribute('stroke-width','0.5');ghost.setAttribute('pointer-events','none');
+      svg.appendChild(ghost);
 
-  const isCurrent = tmIdx === CURRENT_IDX;
-  const sess = isCurrent ? null : PRIOR[tmIdx];
-
-  // Fixed axis bounds — scan ALL sessions
-  const allZ = [], allDP = [];
-  PRIOR.forEach(s => Object.values(s.funds).forEach(f => { if(f){allZ.push(f[0]);allDP.push(f[1]);} }));
-  UNIVERSE.forEach(t => { const d=CUR[t]; if(d){allZ.push(d.z3m,d.z6m,d.z1y);allDP.push(d.dp,d.avg52);} });
-  const zPad=0.8, dpPad=3;
-  let zMin = Math.min(...allZ,-1)-zPad;
-  let zMax = Math.max(...allZ,1)+zPad;
-  let dpMin = Math.min(...allDP,-15)-dpPad;
-  let dpMax = Math.max(...allDP,5)+dpPad;
-
-  let html = '';
-
-  const x0=toSvgX(0,zMin,zMax,pw);
-  const y0=toSvgY(0,dpMin,dpMax,ph);
-  html+=`<rect x="${x0}" y="${PADDING.top}" width="${PADDING.left+pw-x0}" height="${y0-PADDING.top}" fill="#1D9E75" opacity=".06"/>`;
-  html+=`<rect x="${x0}" y="${y0}" width="${PADDING.left+pw-x0}" height="${PADDING.top+ph-y0}" fill="#378ADD" opacity=".06"/>`;
-  html+=`<rect x="${PADDING.left}" y="${PADDING.top}" width="${x0-PADDING.left}" height="${y0-PADDING.top}" fill="#D85A30" opacity=".06"/>`;
-  html+=`<rect x="${PADDING.left}" y="${y0}" width="${x0-PADDING.left}" height="${PADDING.top+ph-y0}" fill="#888780" opacity=".06"/>`;
-
-  for(let v=Math.ceil(zMin);v<=Math.floor(zMax);v++){
-    const x=toSvgX(v,zMin,zMax,pw);
-    const iz=v===0;
-    html+=`<line x1="${x}" y1="${PADDING.top}" x2="${x}" y2="${PADDING.top+ph}" stroke="${iz?'#999':'#ddd'}" stroke-width="${iz?1.5:.7}" stroke-dasharray="${iz?'':'3,3'}"/>`;
-    html+=`<text x="${x}" y="${PADDING.top+ph+14}" text-anchor="middle" font-size="10" fill="#999">${v}</text>`;
-  }
-  for(let v=Math.ceil(dpMin/5)*5;v<=Math.floor(dpMax/5)*5;v+=5){
-    const y=toSvgY(v,dpMin,dpMax,ph);
-    const iz=v===0;
-    html+=`<line x1="${PADDING.left}" y1="${y}" x2="${PADDING.left+pw}" y2="${y}" stroke="${iz?'#999':'#ddd'}" stroke-width="${iz?1.5:.7}" stroke-dasharray="${iz?'':'3,3'}"/>`;
-    html+=`<text x="${PADDING.left-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#999">${v}%</text>`;
-  }
-  html+=`<text x="${PADDING.left+pw/2}" y="${h-4}" text-anchor="middle" font-size="11" fill="#888">Z-Score</text>`;
-  html+=`<text transform="rotate(-90)" x="${-(PADDING.top+ph/2)}" y="13" text-anchor="middle" font-size="11" fill="#888">Discount / Premium %</text>`;
-
-  const qlF='font-size="10" font-weight="600" opacity=".35"';
-  html+=`<text x="${x0+8}" y="${PADDING.top+14}" ${qlF} fill="#1D9E75">GREEN · THESIS WORKING</text>`;
-  html+=`<text x="${x0+8}" y="${y0+14}" ${qlF} fill="#378ADD">BLUE · PREMIUM</text>`;
-  html+=`<text x="${PADDING.left+6}" y="${PADDING.top+14}" ${qlF} fill="#D85A30">ORANGE · BUY ZONE</text>`;
-  html+=`<text x="${PADDING.left+6}" y="${y0+14}" ${qlF} fill="#888780">GRAY · WORST SETUP</text>`;
-
-  UNIVERSE.forEach(t => {
-    let z,dp,avgDp,isHeld,isCur,flagType,isActive;
-    if(isCurrent){
-      const d=CUR[t]; if(!d) return;
-      z=getZVal(d,zKey); dp=d.dp; avgDp=d.avg52; isHeld=d.held; isCur=true;
-      flagType=d.flag||null;
-      isActive=currentVisible(t,d);
-    } else {
-      const f=sess.funds[t]; if(!f) return;
-      z=f[0]; dp=f[1]; avgDp=null; isHeld=histIsHeldLocal(t,sess.date);
-      isCur=false; flagType=null;
-      const qf=qFromZD(z,dp);
-      isActive=(qFilter==='all'||qf===qFilter)&&(!holdOnly||CURRENT_HOLDINGS.has(t))&&tickerMatch(t);
-    }
-    const q=qFromZD(z,dp); if(!q) return;
-    const col=QCOLORS[q];
-    const cx=toSvgX(z,zMin,zMax,pw);
-    const cy=toSvgY(dp,dpMin,dpMax,ph);
-    const dimmed=!isActive;
-
-    let dotHtml='';
-
-    if(comparing&&isCurrent){
-      const csrc=(compareHistIdx<PRIOR.length)?PRIOR[compareHistIdx].funds[t]:null;
-      if(csrc){
-        const ccx=toSvgX(csrc[0],zMin,zMax,pw);
-        const ccy=toSvgY(csrc[1],dpMin,dpMax,ph);
-        if(isActive){
-          dotHtml+=`<line x1="${ccx}" y1="${ccy}" x2="${cx}" y2="${cy}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>`;
-          dotHtml+=`<circle cx="${ccx}" cy="${ccy}" r="4" fill="${col}" opacity=".35"/>`;
-        }
+      // Connect line to current
+      const curD=CUR[t];
+      if(curD&&isCurrent){
+        const curZ=curD.z1y,curDP=curD.dp;
+        const lx=sx(curZ),ly=sy(curDP);
+        const cl=document.createElementNS(SVG_NS,'line');
+        cl.setAttribute('x1',cx);cl.setAttribute('y1',cy);
+        cl.setAttribute('x2',lx);cl.setAttribute('y2',ly);
+        cl.setAttribute('stroke','#ffffff44');cl.setAttribute('stroke-width','1');
+        cl.setAttribute('stroke-dasharray','3,3');cl.setAttribute('pointer-events','none');
+        svg.appendChild(cl);
       }
-    }
-
-    if(isCur&&avgDp!==null&&isActive){
-      const ay=toSvgY(avgDp,dpMin,dpMax,ph);
-      dotHtml+=`<line x1="${cx}" y1="${ay-5}" x2="${cx}" y2="${ay+5}" stroke="${col}" stroke-width="1.5" opacity=".5"/>`;
-    }
-
-    const r=12;
-    dotHtml+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity="${dimmed?.12:.82}"/>`;
-
-    if(isHeld&&isActive){
-      dotHtml+=`<circle cx="${cx}" cy="${cy}" r="${r+4}" fill="none" stroke="${col}" stroke-width="2.5" opacity=".9"/>`;
-    }
-
-    if(flagType&&isActive){
-      const sym=flagType==='dq'?'!':flagType==='ro'?'⚑':flagType==='warn'?'⚠':'✦';
-      const fc=flagType==='dq'?'#d84f30':flagType==='ro'?'#e07c1a':flagType==='warn'?'#c0392b':'#5d8a3c';
-      dotHtml+=`<text x="${cx+9}" y="${cy-9}" font-size="9" fill="${fc}" font-weight="700">${sym}</text>`;
-    }
-
-    dotHtml+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" opacity="${dimmed?.2:1}">${t}</text>`;
-    dotHtml+=`<circle class="hit-target" cx="${cx}" cy="${cy}" r="15" data-ticker="${t}"/>`;
-
-    html+=`<g class="dot${dimmed?' dimmed':''}" data-ticker="${t}">${dotHtml}</g>`;
-  });
-
-  svg.innerHTML=html;
-
-  svg.querySelectorAll('.dot:not(.dimmed) .hit-target').forEach(el=>{
-    el.addEventListener('pointermove',onHover);
-    el.addEventListener('pointerleave',onLeave);
-    el.addEventListener('click',onClick);
-  });
-
-  const rDots=svg.querySelectorAll('.dot').length;
-  const rHT=svg.querySelectorAll('.hit-target').length;
-  if(rDots!==rHT) console.warn(`HIT TARGET AUDIT FAIL: dots=${rDots} hitTargets=${rHT}`);
-
-  updateQCounts();
-  updateTMBar();
-}
-
-function fmtZ(v){if(v===null||v===undefined)return'–';return(v>=0?'+':'')+v.toFixed(2);}
-function fmtPct(v){if(v===null||v===undefined)return'–';return(v>=0?'+':'')+v.toFixed(2)+'%';}
-
-function onHover(e){
-  const t=e.currentTarget.dataset.ticker;
-  const isCur=tmIdx===CURRENT_IDX;
-  const tt=document.getElementById('tooltip');
-  let lines=[`<div class="tt-ticker">${t}</div>`];
-
-  if(isCur){
-    const d=CUR[t]; if(!d) return;
-    if(d.flag) lines.push(`<div class="tt-flag ${d.flag}">${d.flagLabel.substring(0,65)}</div>`);
-    const q=qFromZD(getZVal(d,zKey),d.dp);
-    const qN={green:'Green · Thesis Working',blue:'Blue · Premium',orange:'Orange · Buy Zone',gray:'Gray · Worst Setup'};
-    lines.push(`<b>${qN[q]||q}</b>`);
-    lines.push(`Price $${d.price.toFixed(2)} · NAV $${d.nav.toFixed(2)}`);
-    lines.push(`D/P ${fmtPct(d.dp)} · 52wk ${fmtPct(d.avg52)}`);
-    lines.push(`Gap ${fmtPct(d.dp-d.avg52)}`);
-    lines.push(`Z3M ${fmtZ(d.z3m)} · Z6M ${fmtZ(d.z6m)} · Z1Y ${fmtZ(d.z1y)}`);
-    lines.push(`Dist ${fmtPct(d.dist)} · Lev ${d.lev!==null?d.lev.toFixed(2)+'%':'–'}`);
-    if(d.st!==null) lines.push(`Mom ST ${fmtPct(d.st)} / LT ${fmtPct(d.lt)} (11/13)`);
-    if(d.held) lines.push(`◉ Current Holding`);
-  } else {
-    const sess=PRIOR[tmIdx];
-    const f=sess.funds[t]; if(!f) return;
-    const q=qFromZD(f[0],f[1]);
-    const qN={green:'Green',blue:'Blue',orange:'Orange',gray:'Gray'};
-    lines.push(`${sess.label} · ${qN[q]||q}`);
-    lines.push(`Z1Y ${fmtZ(f[0])} · D/P ${fmtPct(f[1])}`);
-    if(histIsHeldLocal(t,sess.date)) lines.push(`◉ Held on ${sess.label}`);
+    });
   }
 
-  tt.innerHTML=lines.join('<br>');
-  tt.style.display='block';
-  positionTooltip(e);
-}
-
-function positionTooltip(e){
-  const tt=document.getElementById('tooltip');
-  const m=14;
-  let x=e.clientX+m, y=e.clientY+m;
-  const tw=tt.offsetWidth,th=tt.offsetHeight;
-  if(x+tw>window.innerWidth-8) x=e.clientX-tw-m;
-  if(y+th>window.innerHeight-8) y=e.clientY-th-m;
-  tt.style.left=x+'px'; tt.style.top=y+'px';
-}
-
-function onLeave(){document.getElementById('tooltip').style.display='none';}
-function onClick(e){openDetail(e.currentTarget.dataset.ticker);}
-
-function openDetail(t){
-  const isCur=tmIdx===CURRENT_IDX;
-  const dt=document.getElementById('detail');
-  document.getElementById('dt-title').textContent=t;
-  const grid=document.getElementById('dt-grid');
-  let items=[];
-
-  if(isCur){
-    const d=CUR[t]; if(!d) return;
-    const q=qFromZD(getZVal(d,zKey),d.dp);
-    const qN={green:'Green · Thesis Working',blue:'Blue · Premium',orange:'Orange · Buy Zone',gray:'Gray · Worst Setup'};
-    const gap=d.dp-d.avg52;
-    items=[
-      {k:'Quadrant (Z1Y)',v:qN[q]},
-      {k:'Price',v:`$${d.price.toFixed(2)}`},
-      {k:'NAV',v:`$${d.nav.toFixed(2)}`},
-      {k:'Dist Yield',v:`${d.dist.toFixed(2)}%`},
-      {k:'D/P',v:fmtPct(d.dp),cls:d.dp<0?'neg':'pos'},
-      {k:'52w Avg D/P',v:fmtPct(d.avg52)},
-      {k:'Own-Normal Gap',v:fmtPct(gap),cls:gap<0?'neg':'pos'},
-      {k:'Z3M',v:fmtZ(d.z3m),cls:d.z3m!==null?(d.z3m<0?'neg':'pos'):''},
-      {k:'Z6M',v:fmtZ(d.z6m),cls:d.z6m!==null?(d.z6m<0?'neg':'pos'):''},
-      {k:'Z1Y',v:fmtZ(d.z1y),cls:d.z1y!==null?(d.z1y<0?'neg':'pos'):''},
-      {k:'ST Mom (11/13)',v:d.st!==null?fmtPct(d.st):'–',cls:d.st!==null?(d.st<0?'neg':'pos'):''},
-      {k:'LT Mom (11/13)',v:d.lt!==null?fmtPct(d.lt):'–',cls:d.lt!==null?(d.lt<0?'neg':'pos'):''},
-      {k:'Eff. Leverage',v:d.lev!==null?`${d.lev.toFixed(2)}%`:'–'},
-      {k:'Held',v:d.held?'Yes ◉':'No'},
-    ];
-  } else {
-    const sess=PRIOR[tmIdx];
-    const f=sess.funds[t]; if(!f) return;
-    const q=qFromZD(f[0],f[1]);
-    const qN={green:'Green · Thesis Working',blue:'Blue · Premium',orange:'Orange · Buy Zone',gray:'Gray · Worst Setup'};
-    items=[
-      {k:'Session',v:sess.label},
-      {k:'Quadrant',v:qN[q]},
-      {k:'Z1Y',v:fmtZ(f[0]),cls:f[0]<0?'neg':'pos'},
-      {k:'D/P',v:fmtPct(f[1]),cls:f[1]<0?'neg':'pos'},
-      {k:'Held',v:histIsHeldLocal(t,sess.date)?'Yes ◉':'No'},
-    ];
-  }
-
-  grid.innerHTML=items.map(item =>
-    `<div class="dt-item"><div class="k">${item.k}</div><div class="v ${item.cls||''}">${item.v}</div></div>`
-  ).join('');
-
-  if(isCur&&CUR[t]&&CUR[t].flag){
-    grid.innerHTML+=`<div class="dt-flag ${CUR[t].flag}">${CUR[t].flagLabel}</div>`;
-  }
-
-  dt.style.display='block';
-}
-
-function closeDetail(){document.getElementById('detail').style.display='none';}
-
-function updateQCounts(){
-  const isCur=tmIdx===CURRENT_IDX;
-  const counts={green:0,blue:0,orange:0,gray:0};
+  // Plot dots
+  let dotCount=0,htCount=0;
   UNIVERSE.forEach(t=>{
-    let q;
-    if(isCur){const d=CUR[t];if(!d)return;q=qFromZD(d.z1y,d.dp);}
-    else{const f=PRIOR[tmIdx].funds[t];if(!f)return;q=qFromZD(f[0],f[1]);}
-    if(q) counts[q]++;
+    let z,dp,isHistMode=false,fundData=null;
+    const curD=CUR[t];
+
+    if(isCurrent){
+      if(!curD)return;
+      z=zIdx===0?curD.z3m:zIdx===1?curD.z6m:curD.z1y;
+      dp=curD.dp;
+      fundData=curD;
+      if(!currentVisible(t,curD))return;
+    } else {
+      const fd=sessData.funds[t];
+      if(!fd)return;
+      z=fd[0];dp=fd[1];
+      isHistMode=true;
+      if(!histVisible(t,fd))return;
+    }
+
+    const q=qFromZD(z,dp);
+    const col=qColor(q);
+    const cx=sx(z),cy=sy(dp);
+    dotCount++;
+
+    const g=document.createElementNS(SVG_NS,'g');
+    g.setAttribute('class','dot');
+    g.setAttribute('data-ticker',t);
+
+    // 52-week avg D/P marker (current mode only)
+    if(isCurrent&&fundData&&fundData.avg52!=null){
+      const ay=sy(fundData.avg52);
+      const dl=document.createElementNS(SVG_NS,'line');
+      dl.setAttribute('x1',cx-7);dl.setAttribute('y1',ay);
+      dl.setAttribute('x2',cx+7);dl.setAttribute('y2',ay);
+      dl.setAttribute('stroke',col);dl.setAttribute('stroke-width','1.5');
+      dl.setAttribute('opacity','0.5');dl.setAttribute('pointer-events','none');
+      g.appendChild(dl);
+
+      // Distance line
+      const vl=document.createElementNS(SVG_NS,'line');
+      vl.setAttribute('x1',cx);vl.setAttribute('y1',Math.min(cy,ay));
+      vl.setAttribute('x2',cx);vl.setAttribute('y2',Math.max(cy,ay));
+      vl.setAttribute('stroke',col);vl.setAttribute('stroke-width','0.8');
+      vl.setAttribute('stroke-dasharray','2,2');vl.setAttribute('opacity','0.3');
+      vl.setAttribute('pointer-events','none');
+      g.appendChild(vl);
+    }
+
+    // Holding ring
+    const isHeld=isCurrent?CURRENT_HOLDINGS.has(t):
+      (CURRENT_HOLDINGS.has(t)&&!(t==='PDX'&&sessData.date<PDX_START));
+    if(isHeld){
+      const ring=document.createElementNS(SVG_NS,'circle');
+      ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',13);
+      ring.setAttribute('fill','none');ring.setAttribute('stroke','#fbbf24');
+      ring.setAttribute('stroke-width','1.8');ring.setAttribute('opacity','0.8');
+      ring.setAttribute('pointer-events','none');
+      g.appendChild(ring);
+    }
+
+    // Main bubble
+    const circ=document.createElementNS(SVG_NS,'circle');
+    circ.setAttribute('cx',cx);circ.setAttribute('cy',cy);circ.setAttribute('r',8);
+    circ.setAttribute('fill',col);circ.setAttribute('opacity','0.88');
+    circ.setAttribute('stroke','#ffffff33');circ.setAttribute('stroke-width','0.8');
+    circ.setAttribute('pointer-events','none');
+    g.appendChild(circ);
+
+    // Flag indicator dot
+    if(isCurrent&&fundData&&fundData.flag){
+      const fd2=document.createElementNS(SVG_NS,'circle');
+      fd2.setAttribute('cx',cx+6);fd2.setAttribute('cy',cy-6);fd2.setAttribute('r',3);
+      fd2.setAttribute('fill',fundData.flag==='dq'?'#fb923c':fundData.flag==='ro'?'#a78bfa':fundData.flag==='eq'?'#34d399':'#fbbf24');
+      fd2.setAttribute('pointer-events','none');
+      g.appendChild(fd2);
+    }
+
+    // Label
+    const lbl=document.createElementNS(SVG_NS,'text');
+    lbl.setAttribute('x',cx);lbl.setAttribute('y',cy+21);
+    lbl.setAttribute('fill','#e2e8f0');lbl.setAttribute('font-size','8.5');
+    lbl.setAttribute('text-anchor','middle');lbl.setAttribute('pointer-events','none');
+    lbl.setAttribute('font-weight','600');
+    lbl.textContent=t;
+    g.appendChild(lbl);
+
+    // HIT TARGET
+    const hit=document.createElementNS(SVG_NS,'circle');
+    hit.setAttribute('class','hit-target');
+    hit.setAttribute('cx',cx);hit.setAttribute('cy',cy);hit.setAttribute('r',14);
+    hit.setAttribute('fill','#000');hit.setAttribute('fill-opacity','0.001');
+    hit.setAttribute('stroke','none');hit.setAttribute('cursor','pointer');
+    g.appendChild(hit);
+    htCount++;
+
+    svg.appendChild(g);
   });
-  const qN={green:'Green · Thesis Working',blue:'Blue · Premium Territory',orange:'Orange · Buy Zone',gray:'Gray · Worst Setup'};
-  document.getElementById('qcounts').innerHTML=Object.entries(counts).map(([q,c])=>{
-    const sel=qFilter===q?' sel':'';
-    return `<span class="qc ${q}${sel}" onclick="setQFilter('${q}')">${qN[q]} <b>${c}</b></span>`;
-  }).join('');
+
+  // Audit
+  if(dotCount!==htCount){
+    console.warn(`HIT TARGET AUDIT FAIL: dots=${dotCount} hitTargets=${htCount}`);
+  }
+
+  // Bind events
+  bindEvents();
+  updateCounts();
+  updateSummary();
 }
 
-function updateTMBar(){
-  const isCur=tmIdx===CURRENT_IDX;
-  updateTMButtonStates();
-  const netEl=document.getElementById('netTag');
-  if(isCur){
-    netEl.textContent='Net –$3.76';
-    netEl.className='net-tag';
-    document.getElementById('sessionLabel').textContent='11/12/2026';
+function bindEvents(){
+  const svg=document.getElementById('main-svg');
+  svg.querySelectorAll('.dot').forEach(g=>{
+    const hit=g.querySelector('.hit-target');
+    if(!hit)return;
+    hit.addEventListener('pointermove',e=>{
+      const t=g.getAttribute('data-ticker');
+      showTooltip(e,t);
+    });
+    hit.addEventListener('pointerleave',()=>hideTooltip());
+    hit.addEventListener('click',e=>{
+      const t=g.getAttribute('data-ticker');
+      showDetail(t);
+    });
+  });
+}
+
+function fmt(v,suf='%',dec=2){return v!=null?v.toFixed(dec)+suf:'–';}
+function fmtZ(v){return v!=null?(v>=0?'+':'')+v.toFixed(2):'–';}
+function fmtP(v){return v!=null?(v>=0?'+':'')+v.toFixed(2)+'%':'–';}
+
+function showTooltip(e,t){
+  const isCurrent=tmIdx===CURRENT_IDX;
+  const tip=document.getElementById('tooltip');
+  let html=`<div class="tt-ticker">${t}`;
+  if(CURRENT_HOLDINGS.has(t))html+=` <span class="tt-held">★ HELD</span>`;
+  html+='</div>';
+
+  if(isCurrent){
+    const d=CUR[t];
+    if(!d){tip.style.display='none';return;}
+    const ownNorm=d.dp-d.avg52;
+    const q=qFromZD(d.z1y,d.dp);
+    html+=`<div class="tt-row"><span class="tt-label">Quadrant</span><span class="tt-val" style="color:${qColor(q)}">${q.toUpperCase()}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Price / NAV</span><span class="tt-val">$${d.price?.toFixed(2)} / $${d.nav?.toFixed(2)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">D/P</span><span class="tt-val">${fmt(d.dp)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">52W Avg D/P</span><span class="tt-val">${fmt(d.avg52)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Own-Normal Gap</span><span class="tt-val">${fmtP(ownNorm)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Z3M / Z6M / Z1Y</span><span class="tt-val">${fmtZ(d.z3m)} / ${fmtZ(d.z6m)} / ${fmtZ(d.z1y)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Dist Yield</span><span class="tt-val">${fmt(d.dist)}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Leverage</span><span class="tt-val">${d.lev!=null?d.lev.toFixed(2)+'%':'–'}</span></div>`;
+    if(d.st!=null||d.lt!=null)html+=`<div class="tt-row"><span class="tt-label">ST / LT Mom</span><span class="tt-val">${fmtP(d.st)} / ${fmtP(d.lt)}</span></div>`;
+    if(d.flag){
+      const fc=d.flag==='dq'?'flag-dq':d.flag==='ro'?'flag-ro':d.flag==='eq'?'flag-eq':'flag-warn';
+      html+=`<div class="tt-flag ${fc}">${d.flagLabel}</div>`;
+    }
   } else {
     const sess=PRIOR[tmIdx];
-    const net=sess.net||'';
-    const isPos=net.startsWith('+');
-    netEl.textContent=`Net ${net}`;
-    netEl.className='net-tag'+(isPos?' pos':'');
-    document.getElementById('sessionLabel').textContent=sess.label+'/2026 (Historical)';
+    const fd=sess?.funds[t];
+    if(!fd){tip.style.display='none';return;}
+    const q=qFromZD(fd[0],fd[1]);
+    html+=`<div class="tt-row"><span class="tt-label">Session</span><span class="tt-val">${sess.label}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Quadrant</span><span class="tt-val" style="color:${qColor(q)}">${q.toUpperCase()}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">Z1Y</span><span class="tt-val">${fmtZ(fd[0])}</span></div>`;
+    html+=`<div class="tt-row"><span class="tt-label">D/P</span><span class="tt-val">${fmt(fd[1])}</span></div>`;
   }
-  if(comparing){
-    const cl=compareHistIdx<PRIOR.length?PRIOR[compareHistIdx].label:'11/12';
-    document.getElementById('compareInfo').textContent=`vs ${cl}`;
-  } else {
-    document.getElementById('compareInfo').textContent='';
-  }
-}
 
-function buildTMButtons(){
-  const wrap=document.getElementById('tmDateBtns');
+  tip.innerHTML=html;
+  tip.style.display='block';
+  const pad=12;
+  let lft=e.clientX+pad,top=e.clientY+pad;
+  if(lft+270>window.innerWidth)lft=e.clientX-270-pad;
+  if(top+200>window.innerHeight)top=e.clientY-200-pad;
+  tip.style.left=lft+'px';tip.style.top=top+'px';
+}
+function hideTooltip(){document.getElementById('tooltip').style.display='none';}
+
+function showDetail(t){
+  const isCurrent=tmIdx===CURRENT_IDX;
+  const d=isCurrent?CUR[t]:null;
+  const sess=!isCurrent?PRIOR[tmIdx]:null;
+  const fd=sess?.funds[t];
+
+  const panel=document.getElementById('detail-panel');
+  const title=document.getElementById('dp-title');
+  const body=document.getElementById('dp-body');
+
+  title.textContent=t+(CURRENT_HOLDINGS.has(t)?' ★':'')+(!isCurrent?` — ${sess.label}`:'');
+
+  function row(label,val,color){
+    return`<div class="dp-row"><span class="dp-label">${label}</span><span class="dp-val"${color?` style="color:${color}"`:''}>${val}</span></div>`;
+  }
+
   let html='';
-  PRIOR.forEach((s,i)=>{
-    html+=`<button class="tm-date-btn" data-idx="${i}" onclick="tmJump(${i})">${s.label}</button>`;
-  });
-  html+=`<button class="tm-date-btn current" data-idx="${CURRENT_IDX}" onclick="tmJump(${CURRENT_IDX})">11/12 ★</button>`;
-  wrap.innerHTML=html;
-}
-
-function tmJump(idx){
-  tmIdx=idx;
-  if(comparing&&tmIdx!==CURRENT_IDX){
-    comparing=false;
-    document.getElementById('compareToggle').classList.remove('active');
-    document.getElementById('compareSelect').style.display='none';
-    document.getElementById('compareInfo').textContent='';
+  if(isCurrent&&d){
+    const ownNorm=d.dp-d.avg52;
+    const q=qFromZD(d.z1y,d.dp);
+    html+=row('Session','11/25/2026 ★');
+    html+=row('Quadrant',q.toUpperCase(),qColor(q));
+    html+=row('Price / NAV',`$${d.price?.toFixed(2)} / $${d.nav?.toFixed(2)}`);
+    html+=row('D/P',fmt(d.dp));
+    html+=row('52W Avg D/P',fmt(d.avg52));
+    html+=row('Own-Normal Gap',fmtP(ownNorm),ownNorm<-2?'#f87171':ownNorm>2?'#fbbf24':null);
+    html+=row('Z3M / Z6M / Z1Y',`${fmtZ(d.z3m)} / ${fmtZ(d.z6m)} / ${fmtZ(d.z1y)}`);
+    html+=row('Dist Yield',fmt(d.dist));
+    html+=row('Dist Rate (raw)',fmt(d.dist));
+    html+=row('NAV',`$${d.nav?.toFixed(2)}`);
+    html+=row('Price',`$${d.price?.toFixed(2)}`);
+    html+=row('Leverage',d.lev!=null?d.lev.toFixed(2)+'%':'–');
+    html+=row('ST Momentum',fmtP(d.st),d.st!=null&&d.st>0?'#4ade80':d.st!=null&&d.st<-5?'#f87171':null);
+    html+=row('LT Momentum',fmtP(d.lt));
+    html+=row('Mom Source','11/25/2026 screenshot');
+    html+=row('Held',CURRENT_HOLDINGS.has(t)?'Yes ★':'No');
+    if(d.flag){
+      const fc=d.flag==='dq'?'flag-dq':d.flag==='ro'?'flag-ro':d.flag==='eq'?'flag-eq':'flag-warn';
+      html+=`<div class="dp-flag ${fc}" style="margin-top:8px">${d.flagLabel}</div>`;
+    }
+  } else if(fd){
+    const q=qFromZD(fd[0],fd[1]);
+    html+=row('Session',sess.label);
+    html+=row('Quadrant',q.toUpperCase(),qColor(q));
+    html+=row('Z1Y',fmtZ(fd[0]));
+    html+=row('D/P',fmt(fd[1]));
+    html+=row('Historical note','Z1Y / D/P stored values');
+  } else {
+    html='<div style="color:#64748b;font-size:.8rem">No data for this fund in selected session.</div>';
   }
-  updateTMButtonStates();
-  renderChart();
+
+  body.innerHTML=html;
+  panel.style.display='block';
+  document.getElementById('overlay').style.display='block';
+}
+function closeDetail(){
+  document.getElementById('detail-panel').style.display='none';
+  document.getElementById('overlay').style.display='none';
 }
 
-function updateTMButtonStates(){
-  document.querySelectorAll('.tm-date-btn').forEach(btn=>{
-    const idx=parseInt(btn.dataset.idx);
-    btn.classList.toggle('active',idx===tmIdx&&idx!==CURRENT_IDX);
-    if(idx===CURRENT_IDX) btn.classList.add('current');
+function updateCounts(){
+  const isCurrent=tmIdx===CURRENT_IDX;
+  const counts={green:0,blue:0,orange:0,gray:0};
+  if(isCurrent){
+    UNIVERSE.forEach(t=>{
+      const d=CUR[t];if(!d)return;
+      const z=zIdx===0?d.z3m:zIdx===1?d.z6m:d.z1y;
+      counts[qFromZD(z,d.dp)]++;
+    });
+  } else {
+    const s=PRIOR[tmIdx];
+    Object.values(s.funds).forEach(f=>{if(f)counts[qFromZD(f[0],f[1])]++;});
+  }
+  document.getElementById('qcounts').innerHTML=
+    `<div class="qc qc-green">Green: ${counts.green}</div>`+
+    `<div class="qc qc-blue">Blue: ${counts.blue}</div>`+
+    `<div class="qc qc-orange">Orange: ${counts.orange}</div>`+
+    `<div class="qc qc-gray">Gray: ${counts.gray}</div>`;
+}
+
+function updateSummary(){
+  // Deepest clean Z1Y
+  let deepZ=null,deepT='';
+  UNIVERSE.forEach(t=>{
+    const d=CUR[t];if(!d||d.flag==='ro')return;
+    if(d.flag==='dq')return;
+    if(deepZ===null||d.z1y<deepZ){deepZ=d.z1y;deepT=t;}
+  });
+  document.getElementById('sum-deepz').textContent=deepT?`${deepT} ${fmtZ(deepZ)}`:'–';
+
+  // Strongest Green
+  let topG=null,topGT='';
+  UNIVERSE.forEach(t=>{
+    const d=CUR[t];if(!d)return;
+    if(qFromZD(d.z1y,d.dp)==='green'){
+      if(topG===null||d.z1y>topG){topG=d.z1y;topGT=t;}
+    }
+  });
+  document.getElementById('sum-green').textContent=topGT?`${topGT} Z1Y ${fmtZ(topG)}`:'–';
+
+  // Largest own-normal gap (most negative = cheapest)
+  let bigON=null,bigONT='';
+  UNIVERSE.forEach(t=>{
+    const d=CUR[t];if(!d)return;
+    const on=d.dp-d.avg52;
+    if(bigON===null||on<bigON){bigON=on;bigONT=t;}
+  });
+  document.getElementById('sum-ownnorm').textContent=bigONT?`${bigONT} ${fmtP(bigON)}`:'–';
+}
+
+// Time Machine
+function buildTMBar(){
+  const bar=document.getElementById('tm-sessions');
+  bar.innerHTML='';
+  PRIOR.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='tm-btn'+(i===tmIdx?' tm-active':'');
+    b.textContent=s.label;
+    b.onclick=()=>goToSession(i);
+    bar.appendChild(b);
+  });
+  const cur=document.createElement('button');
+  cur.className='tm-btn tm-current';
+  cur.textContent='11/25 ★';
+  cur.onclick=()=>goToSession(CURRENT_IDX);
+  bar.appendChild(cur);
+
+  const slider=document.getElementById('tmSlider');
+  slider.max=CURRENT_IDX;
+  slider.value=tmIdx;
+}
+
+function goToSession(idx){
+  tmIdx=idx;
+  buildTMBar();
+  updateTMInfo();
+  buildChart();
+  if(compareMode&&idx===CURRENT_IDX){}
+}
+
+function updateTMInfo(){
+  const isCurrent=tmIdx===CURRENT_IDX;
+  const lbl=document.getElementById('tm-session-label');
+  const net=document.getElementById('tm-net-label');
+  if(isCurrent){
+    lbl.textContent='11/25/2026 ★ CURRENT';
+    net.textContent='Net +$5.30';
+  } else {
+    const s=PRIOR[tmIdx];
+    lbl.textContent=s.date;
+    net.textContent='Net '+s.net;
+  }
+  document.getElementById('tm-info').textContent=
+    isCurrent?'Showing current session (11/25/2026)':
+    `Historical session ${tmIdx+1} of ${PRIOR.length}`;
+  document.getElementById('tmSlider').value=tmIdx;
+
+  // Update TM buttons
+  document.querySelectorAll('.tm-btn').forEach((b,i)=>{
+    b.className='tm-btn'+(i===PRIOR.length?' tm-current':i===tmIdx?' tm-active':'');
   });
 }
+
+function tmStep(dir){
+  const next=tmIdx+dir;
+  if(next<0||next>CURRENT_IDX)return;
+  goToSession(next);
+}
+function tmSlide(v){goToSession(parseInt(v));}
 
 function togglePlay(){
-  if(playInterval){
-    clearInterval(playInterval);playInterval=null;
-    document.getElementById('playBtn').textContent='▶';
+  playing=!playing;
+  document.getElementById('playBtn').textContent=playing?'⏸ Pause':'▶ Play';
+  if(playing){
+    if(tmIdx===CURRENT_IDX)goToSession(0);
+    playTimer=setInterval(()=>{
+      if(tmIdx>=CURRENT_IDX){clearInterval(playTimer);playing=false;document.getElementById('playBtn').textContent='▶ Play';return;}
+      tmStep(1);
+    },800);
   } else {
-    document.getElementById('playBtn').textContent='⏹';
-    if(tmIdx===CURRENT_IDX) tmIdx=0;
-    playInterval=setInterval(()=>{
-      tmIdx++;
-      if(tmIdx>CURRENT_IDX){clearInterval(playInterval);playInterval=null;document.getElementById('playBtn').textContent='▶';return;}
-      updateTMButtonStates();renderChart();
-    },900);
+    clearInterval(playTimer);
   }
-}
-
-function buildCompareSelect(){
-  const sel=document.getElementById('compareSelect');
-  sel.innerHTML=PRIOR.map((s,i)=>`<option value="${i}" ${i===compareHistIdx?'selected':''}>${s.label}</option>`).join('');
-}
-
-function compareSelectChange(val){
-  compareHistIdx=parseInt(val);renderChart();
 }
 
 function toggleCompare(){
-  if(tmIdx!==CURRENT_IDX){tmIdx=CURRENT_IDX;updateTMButtonStates();}
-  comparing=!comparing;
-  if(comparing){
-    if(zKey!=='z1y') setZ('z1y');
-    compareHistIdx=PRIOR.length-1;
-    buildCompareSelect();
-    document.getElementById('compareSelect').style.display='inline-block';
-    document.getElementById('compareToggle').classList.add('active');
-  } else {
-    document.getElementById('compareSelect').style.display='none';
-    document.getElementById('compareToggle').classList.remove('active');
-    document.getElementById('compareInfo').textContent='';
+  compareMode=!compareMode;
+  document.getElementById('cmpBtn').textContent=compareMode?'Compare ON':'Compare';
+  document.getElementById('cmpBtn').classList.toggle('active',compareMode);
+  if(compareMode){
+    compareSess=tmIdx===CURRENT_IDX?PRIOR.length-1:Math.max(0,tmIdx-1);
+    if(zIdx!==2){setZ(2);}
   }
-  renderChart();
+  buildChart();
 }
 
-function setZ(k){
-  zKey=k;
-  document.getElementById('bZ1Y').classList.toggle('active',k==='z1y');
-  document.getElementById('bZ6M').classList.toggle('active',k==='z6m');
-  document.getElementById('bZ3M').classList.toggle('active',k==='z3m');
-  renderChart();
-}
-
-function setQFilter(q){
-  qFilter=q;
-  ['All','Green','Blue','Orange','Gray'].forEach(n=>{
-    const el=document.getElementById('f'+n);
-    if(el) el.classList.toggle('active',q===n.toLowerCase()||(q==='all'&&n==='All'));
+// Controls
+function setZ(i){
+  zIdx=i;
+  ['bz3','bz6','bz1'].forEach((id,j)=>{
+    document.getElementById(id).className='btn'+(j===i?' z-active':'');
   });
-  renderChart();
+  buildChart();
 }
-
+function setQ(q){
+  qFilter=q;
+  ['qall','qgreen','qblue','qorange','qgray'].forEach(id=>{
+    const el=document.getElementById(id);
+    const qn=id.replace('q','');
+    el.classList.toggle('active',q===(qn==='all'?'all':qn));
+  });
+  buildChart();
+}
 function toggleHold(){
   holdOnly=!holdOnly;
-  document.getElementById('bHold').classList.toggle('active',holdOnly);
-  renderChart();
+  document.getElementById('holdBtn').classList.toggle('active',holdOnly);
+  buildChart();
+}
+function onSearch(){
+  searchTerm=document.getElementById('searchBox').value;
+  buildChart();
 }
 
-function init(){
-  document.getElementById('alerts').innerHTML=buildAlerts().map(a=>`<div class="al ${a.cls}">${a.html}</div>`).join('');
-  buildTMButtons();
-  renderChart();
-  window.addEventListener('resize',renderChart);
-}
-
-document.addEventListener('DOMContentLoaded',init);
+// Init
+buildTMBar();
+updateTMInfo();
+buildChart();
 </script>
 </body>
 </html>
